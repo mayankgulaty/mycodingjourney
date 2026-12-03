@@ -6,11 +6,11 @@ const csp = [
   "default-src 'self'",
   // Next.js inline bootstrap scripts + MDXRemote/Sandpack need these for now.
   // Tighten (nonces / drop unsafe-eval) as a follow-up once Report-Only is clean.
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.codesandbox.io",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.codesandbox.io https://cdn.jsdelivr.net",
   "style-src 'self' 'unsafe-inline' https://*.codesandbox.io",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://*.codesandbox.io",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.codesandbox.io wss://*.codesandbox.io https://*.csb.app",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.codesandbox.io wss://*.codesandbox.io https://*.csb.app https://cdn.jsdelivr.net",
   "frame-src 'self' https://*.codesandbox.io https://*.csb.app",
   "worker-src 'self' blob:",
   "media-src 'self' https:",

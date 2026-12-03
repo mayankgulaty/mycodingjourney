@@ -12,6 +12,8 @@ export interface ExecResult {
   exit?: boolean
   /** print line by line with a short delay (skipped for reduced motion) */
   stream?: boolean
+  /** lines that arrive later (e.g. a fetch to the live pipeline) */
+  later?: () => Promise<Line[]>
 }
 
 type FsNode = string | (() => string) | { [name: string]: FsNode }
@@ -95,12 +97,12 @@ function neofetch(os: OsApi, cwd: string[]): Line[] {
   const info = [
     `visitor@mycodingjourney`,
     '───────────────────────',
-    `OS: mcj-OS 1.0 (Next.js 16, React 19)`,
+    `OS: MCJ Network 2.0 (Next.js 16, React 19)`,
     `Host: ${siteConfig.url.replace('https://', '')}`,
     `Shell: mcjsh (definitely not bash)`,
     `Theme: ${os.themes.find((t) => t.id === os.themeId)?.name ?? os.themeId}`,
     `Uptime: ${up}s (and counting)`,
-    `Packages: ${PROJECTS.length} projects, ${os.posts.length} posts`,
+    `Packages: ${PROJECTS.length} projects, ${os.posts.length} posts, 3 lines, 11 stations`,
     `CPU: 1x caffeinated`,
     `Memory: 47 browser tabs open`,
     `Location: ${promptPath(cwd)}`,
@@ -123,8 +125,12 @@ const HELP = [
   '  help                 this list',
   '  ls [-a] [dir]        list files        cd, pwd, cat, tree',
   '  about, projects, blog   quick tours',
-  '  open <app> [arg]     terminal projects blog about pipeline sql duck settings resume',
-  '  sql <query>          query the real Dublin bus data (try: sql SHOW TABLES)',
+  '  open <station>       ops sql oncall pipeline faders projects blog about duck hire resume',
+  '  status               live status of my Dublin bus pipeline (real data)',
+  '  runs [n]             the last n pipeline runs (real data)',
+  '  oncall               3 a.m. incident game',
+  '  hire [--role data|software]   the short version, for recruiters',
+  '  sql <query>          tiny offline SQL on a Jan 2026 snapshot (live SQL: open sql)',
   '  theme [name]         list or switch themes',
   '  neofetch, whoami, date, uname, history, clear',
   '  fortune, cowsay <text>, matrix, play, duck',
@@ -133,12 +139,14 @@ const HELP = [
 
 const APP_ALIASES: Record<string, AppId> = {
   terminal: 'terminal', term: 'terminal', projects: 'projects', finder: 'projects', blog: 'blog', about: 'about',
-  pipeline: 'pipeline', game: 'pipeline', play: 'pipeline', sql: 'sql', duck: 'duck', settings: 'settings', appearance: 'settings', themes: 'settings',
+  pipeline: 'pipeline', game: 'pipeline', play: 'pipeline', sql: 'sql', duck: 'duck',
+  ops: 'ops', console: 'ops', oncall: 'oncall', 'on-call': 'oncall', faders: 'faders', radio: 'faders', hire: 'hire', cv: 'hire',
 }
 
 export const COMMANDS = [
   'help', 'ls', 'cd', 'cat', 'pwd', 'tree', 'about', 'projects', 'blog', 'open', 'sql', 'theme', 'neofetch', 'whoami', 'date', 'uname',
   'history', 'clear', 'fortune', 'cowsay', 'matrix', 'play', 'duck', 'sudo', 'echo', 'exit', 'hostname', 'man', 'konami', 'coffee',
+  'status', 'runs', 'oncall', 'ops', 'hire', 'faders',
 ]
 
 export function complete(partial: string, cwd: string[], fs: Dir, themes: string[]): string[] {
@@ -167,6 +175,31 @@ export function exec(raw: string, cwd: string[], os: OsApi, history: string[]): 
     case 'help': case '?': return { lines: out(...HELP) }
     case 'clear': return { lines: [], clear: true }
     case 'exit': case 'logout': return { lines: out('logout'), exit: true }
+    case 'status': return { lines: out('fetching live status from the pipeline…'), later: liveStatus }
+    case 'runs': {
+      const n = Math.min(30, Math.max(1, Number(args[0]) || 8))
+      return { lines: out(`fetching the last ${n} runs…`), later: () => lastRuns(n) }
+    }
+    case 'ops': os.open('ops'); return { lines: out('Opening the Ops Console…') }
+    case 'oncall': case 'on-call': os.open('oncall'); return { lines: out('Paging you in… good luck.') }
+    case 'faders': os.open('faders'); return { lines: out('Tuning in to Faders…') }
+    case 'hire': {
+      const role = args.includes('software') ? 'software' : args.includes('data') ? 'data' : null
+      if (role) {
+        return {
+          stream: true,
+          lines: [
+            { text: `Role: Senior ${role === 'data' ? 'Data' : 'Software'} Engineer`, cls: 'ok' },
+            { text: 'Now:  AVP, Data Engineer at Citi, Dublin (at Citi since 2017)' },
+            { text: role === 'data' ? 'Best evidence: the live pipeline (open ops) and the warehouse migration at Citi' : 'Best evidence: Faders on five Apple platforms (open faders) and this site' },
+            { text: `→ /hire?role=${role}  (one page, CV included)`, href: `/hire?role=${role}` },
+            { text: `→ ${siteConfig.author.email}`, href: `mailto:${siteConfig.author.email}` },
+          ],
+        }
+      }
+      os.open('hire')
+      return { lines: out('Opening the Hire station. Tip: hire --role data, or hire --role software') }
+    }
     case 'pwd': return { lines: out('/home/visitor' + (cwd.length ? '/' + cwd.join('/') : '')) }
     case 'whoami': return { lines: out('visitor  (a very welcome one)') }
     case 'hostname': return { lines: out('mycodingjourney') }
@@ -202,7 +235,7 @@ export function exec(raw: string, cwd: string[], os: OsApi, history: string[]): 
     }
     case 'open': {
       const name = (args[0] || '').toLowerCase()
-      if (!name) return { lines: err('usage: open <terminal|projects|blog|about|pipeline|sql|duck|settings|resume> [arg]') }
+      if (!name) return { lines: err('usage: open <ops|sql|oncall|pipeline|faders|projects|blog|about|duck|hire|terminal|resume> [arg]') }
       if (name === 'resume') { window.open('/resume.pdf', '_blank', 'noopener'); return { lines: out('Opening /resume.pdf …') } }
       const app = APP_ALIASES[name]
       if (!app) return { lines: err(`open: unknown app '${name}'`) }
@@ -291,13 +324,13 @@ export function exec(raw: string, cwd: string[], os: OsApi, history: string[]): 
     case 'vim': case 'vi': case 'nano': case 'emacs': return { lines: out(cmd === 'emacs' ? 'Emacs is a great OS. It lacks a decent editor.' : 'You are now trapped. (Hint: :q! does not work here either.)') }
     case 'ping': return { lines: out(`PING ${args[0] || 'localhost'}: 56 data bytes`, `64 bytes: icmp_seq=0 ttl=64 time=0.042 ms`, '--- 1 packets transmitted, 1 received, 0% packet loss ---') }
     case 'git': {
-      if (args[0] === 'log') return { lines: out('commit 3bfc618  Merge pull request #8: quick fixes', 'commit cd057fd  fix: absolute page titles', '… and then I wrote this whole desktop.') }
+      if (args[0] === 'log') return { lines: out('commit f6bf6fb  Deploy mycodingjourney on Cloudflare Workers (#13)', 'commit ????????  Replace the desktop with a transit map, add a live pipeline', '… and then I built a whole network.') }
       if (args[0] === 'blame') return { lines: out('Everything: Mayank Gulaty') }
       return { lines: out('git: it worked on my branch.') }
     }
     case 'docker': return { lines: out('CONTAINER ID   IMAGE            STATUS', 'a1b2c3d4e5f6   pipeline:latest  Up 3 minutes (unhealthy, but trying its best)') }
     case 'kubectl': return { lines: out('NAME                   READY   STATUS             RESTARTS', 'etl-worker-7d9f8       1/1     Running            0', 'etl-worker-flaky-x2k   0/1     CrashLoopBackOff   17') }
-    case 'airflow': return { lines: out('dag_id            state', 'dublin_bus_etl    success', 'friday_deploy     failed (it is always Friday)') }
+    case 'airflow': return { lines: out('No Airflow here: the real pipeline is a Cloudflare cron trigger. Try: runs'), later: () => lastRuns(5) }
     case 'spark-submit': return { lines: out('Submitting application… 199/200 tasks complete.', 'Waiting on the last task (it has all the skew).') }
     case 'top': case 'htop': return { lines: out('PID   %CPU  COMMAND', '1     99.9  chrome (this tab)', '42    0.1   mcjsh', '404   0.0   motivation (not found)') }
     case 'man': return { lines: out(args[0] ? `No manual entry for ${args[0]}. Try: help` : 'What manual page do you want? Try: help') }
@@ -311,5 +344,47 @@ export function exec(raw: string, cwd: string[], os: OsApi, history: string[]): 
 }
 
 export const WELCOME: Line[] = [
-  { text: 'mcjsh 1.0 · type help to get started · Tab completes · try: neofetch', cls: 'dim' },
+  { text: 'mcjsh 2.0 · Terminal interchange, all lines · try: status, runs, oncall, help', cls: 'dim' },
 ]
+
+// ---------- real data from the live pipeline ----------
+const pad = (s: string | number, n: number) => String(s).padEnd(n)
+
+async function liveStatus(): Promise<Line[]> {
+  try {
+    const r = await fetch('/api/transit/v1/live')
+    const j = await r.json()
+    const f = j.fleet
+    const d = j.delays
+    const run = j.last_run
+    const m = (s: number | null) => (s === null || s === undefined ? '–' : `${s >= 0 ? '+' : ''}${(s / 60).toFixed(1)} min`)
+    return [
+      { text: '● mcj-transit (Cloudflare Worker, cron * * * * *)', cls: 'ok' },
+      { text: `  last run      ${run ? `${run.job} · ${run.status} · ${run.duration_ms} ms · ${Math.round((Date.now() - run.started_at) / 1000)}s ago` : '–'}` },
+      { text: `  buses         ${f ? `${f.vehicles} on Dublin roads, ${f.routes} routes` : '–'}` },
+      { text: `  delay         ${d ? `median ${m(d.median_s)}, p90 ${m(d.p90_s)}, ${Math.round(d.on_time_pct)}% on time` : '–'}` },
+      { text: `  success 24h   ${j.health ? j.health.success_pct_24h + '%' : 'computed every 10 min'}` },
+      { text: 'more: open ops · runs 10 · open sql', cls: 'dim' },
+    ]
+  } catch {
+    return [{ text: 'status: the pipeline API did not answer. Try again in a minute.', cls: 'err' }]
+  }
+}
+
+async function lastRuns(n: number): Promise<Line[]> {
+  try {
+    const r = await fetch(`/api/transit/v1/runs?limit=${n}`)
+    const j = await r.json()
+    const rows: Line[] = [{ text: `${pad('id', 7)}${pad('job', 14)}${pad('status', 11)}${pad('ms', 7)}rows in→out  checks`, cls: 'dim' }]
+    for (const x of j.runs) {
+      const failed = (x.checks ?? []).filter((c: { ok: boolean }) => !c.ok).length
+      rows.push({
+        text: `${pad(x.id, 7)}${pad(x.job, 14)}${pad(x.status, 11)}${pad(x.duration_ms, 7)}${pad(`${x.rows_in ?? '-'}→${x.rows_out ?? '-'}`, 13)}${x.error ? x.error : failed ? failed + ' failed' : 'all passed'}`,
+        cls: x.status === 'fail' ? 'err' : undefined,
+      })
+    }
+    return rows
+  } catch {
+    return [{ text: 'runs: the pipeline API did not answer.', cls: 'err' }]
+  }
+}

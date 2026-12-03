@@ -23,5 +23,6 @@ export default defineConfig([
     '.open-next/**',
     '.wrangler/**',
     'dist-worker/**',
+    'pipeline/**',
   ]),
 ])
