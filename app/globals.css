@@ -230,7 +230,97 @@
   animation: fade-in-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Scroll reveal: hidden only when JS is running, shown as each block scrolls into view. */
+.js .rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--rv-delay, 0ms);
+}
+.js .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero words rise in one after another. */
+.word-rise > span {
+  display: inline-block;
+  animation: fade-in-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Endless ribbon (skills). Duplicate the content once inside .marquee-track. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Lines that draw themselves in. */
+.draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* App screenshots float gently, out of step with each other. */
+.phone-a {
+  animation: float 7s ease-in-out infinite;
+}
+.phone-b {
+  animation: float 7s ease-in-out -3.5s infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-0.6deg);
+  }
+}
+
+/* Cards lift a little under the pointer. */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .js .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .word-rise > span,
+  .marquee-track,
+  .draw,
+  .phone-a,
+  .phone-b {
+    animation: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
   .reveal,
   .animate-slide-up {
     animation: none;

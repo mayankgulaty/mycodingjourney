@@ -5,16 +5,16 @@ import { EXPERIENCE, ROLES_WANTED, SKILL_GROUPS, type RoleKey } from '@/lib/prof
 
 const EVIDENCE: Record<RoleKey, { title: string; text: string; href: string; external?: boolean }[]> = {
   data: [
-    { title: 'Warehouse migration at Citi', text: 'Leading the move of a legacy data warehouse to AWS and Snowflake: ETL orchestration, modelling, governance.', href: '/about' },
-    { title: 'A live pipeline on this site', text: 'Extract, validate, load and observe Dublin’s bus feed every minute, with data-quality checks and run history.', href: '/projects/case-studies/live-transit-pipeline' },
-    { title: 'The ops console', text: 'Real runs, freshness and failed checks from that pipeline, plus SQL on its data in your browser.', href: '/playground?open=ops' },
-    { title: 'Quarry', text: 'An iOS app for practising SQL, pandas and Python interview problems, graded on the device.', href: 'https://apps.apple.com/us/app/quarry-sql-data-interview/id6785931623', external: true },
+    { title: 'Warehouse migration at Citi', text: 'Leading the move of a bank’s old data warehouse to the cloud (AWS and Snowflake): moving the data, modelling it, and keeping it correct.', href: '/about' },
+    { title: 'Live Dublin bus data on this site', text: 'A system I built that collects every Dublin bus’s position and delay each minute, checks the data and stores it, by itself.', href: '/projects/case-studies/live-transit-pipeline' },
+    { title: 'Its control room', text: 'Every run of that system, whether its checks passed, and a map you can filter by bus route.', href: '/playground?open=ops' },
+    { title: 'Quarry', text: 'An iPhone app I built for practising data interview questions (SQL and Python).', href: 'https://apps.apple.com/us/app/quarry-sql-data-interview/id6785931623', external: true },
   ],
   software: [
     { title: 'Faders', text: 'A live radio app on iPhone, iPad, Apple Watch, CarPlay and Apple TV. Designed, built and shipped solo.', href: 'https://apps.apple.com/app/id6825091695', external: true },
-    { title: 'This site', text: 'Next.js 16 on Cloudflare Workers, a Supabase-backed blog with its own CMS, and a playground built from scratch.', href: '/projects/case-studies/portfolio-website' },
-    { title: 'A live pipeline on this site', text: 'A Worker on a cron trigger, a hand-written protobuf decoder, D1, and a small read API.', href: '/projects/case-studies/live-transit-pipeline' },
-    { title: 'VoiceStudio', text: 'Open-source, fully local voice cloning, dubbing and dictation.', href: 'https://github.com/mayankgulaty/voicestudio', external: true },
+    { title: 'This site', text: 'Designed and built by me: the pages, the blog and its editor, and the interactive playground.', href: '/projects/case-studies/portfolio-website' },
+    { title: 'Live Dublin bus data on this site', text: 'A small back-end service that runs every minute and feeds the live map on my homepage.', href: '/projects/case-studies/live-transit-pipeline' },
+    { title: 'VoiceStudio', text: 'A free, open-source Mac app for voice cloning, dubbing and dictation that runs offline.', href: 'https://github.com/mayankgulaty/voicestudio', external: true },
   ],
 }
 
@@ -83,7 +83,7 @@ export default async function HirePage({ searchParams }: { searchParams: Promise
       </section>
 
       <section className="mt-16 grid gap-10 md:grid-cols-[220px_1fr]">
-        <h2 className="eyebrow pt-1">Evidence</h2>
+        <h2 className="eyebrow pt-1">Examples of my work</h2>
         <ul className="divide-y divide-border border-y border-border">
           {EVIDENCE[role].map((e) => {
             const inner = (

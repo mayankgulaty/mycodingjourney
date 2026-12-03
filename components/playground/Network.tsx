@@ -119,8 +119,15 @@ export default function Network({ posts }: { posts: PostLite[] }) {
   })
   const theme = getTheme(themeId)
   const [open, setOpen] = useState<Open | null>(() => {
-    const q = new URLSearchParams(window.location.search).get('open') as AppId | null
-    return q && q in STATIONS ? { app: q, params: { nonce: 1 } } : null
+    const sp = new URLSearchParams(window.location.search)
+    const q = sp.get('open') as AppId | null
+    // Extra query params (tab, route, role) go to the app, so links like ?open=ops&tab=routes&route=46A work.
+    const extra: Record<string, string> = {}
+    for (const k of ['tab', 'route', 'role']) {
+      const v = sp.get(k)
+      if (v) extra[k] = v.slice(0, 24)
+    }
+    return q && q in STATIONS ? { app: q, params: { ...extra, nonce: 1 } } : null
   })
   const [hover, setHover] = useState<AppId | null>(null)
   const [toast, setToast] = useState<string | null>(null)

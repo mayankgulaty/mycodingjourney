@@ -41,7 +41,7 @@ function RunsTable({ runs }: { runs: RunRow[] }) {
                 <td><span className="pg-status" data-s={r.status}>{r.status}</span></td>
                 <td className="pg-num">{r.duration_ms}</td>
                 <td className="pg-num">{r.rows_in ?? '–'} → {r.rows_out ?? '–'}</td>
-                <td className="pg-num">{r.lag_s != null ? `${r.lag_s}s` : '–'}</td>
+                <td className="pg-num">{r.lag_s != null ? `${Math.max(0, r.lag_s)}s` : '–'}</td>
                 <td>{r.error ? <span style={{ color: 'var(--pg-bad)' }}>{r.error}</span> : failed.length ? <span style={{ color: 'var(--pg-warn)' }}>{failed.length} failed ▸</span> : <span className="pg-muted">{(r.checks ?? []).length} passed ▸</span>}</td>
               </tr>
               {isOpen && (
@@ -67,7 +67,7 @@ function RunsTable({ runs }: { runs: RunRow[] }) {
   )
 }
 
-function BusMap({ vehicles }: { vehicles: Vehicle[] }) {
+function BusMap({ vehicles, route }: { vehicles: Vehicle[]; route: string }) {
   const [hover, setHover] = useState<Vehicle | null>(null)
   const box = { latMin: 53.21, latMax: 53.48, lonMin: -6.5, lonMax: -6.04 }
   const k = Math.cos((53.4 * Math.PI) / 180)
@@ -105,7 +105,7 @@ function BusMap({ vehicles }: { vehicles: Vehicle[] }) {
           <circle cx={X(-6.2603)} cy={Y(53.3498)} r={16} fill="none" stroke="var(--pg-border)" />
           <text x={W - 10} y={20} textAnchor="end" fontSize="11" fill="var(--pg-muted)" fontFamily="var(--pg-mono)">Dublin Bay →</text>
           {vehicles.filter((v) => v.lat >= box.latMin && v.lat <= box.latMax && v.lon >= box.lonMin && v.lon <= box.lonMax).map((v, i) => (
-            <circle key={i} cx={X(v.lon)} cy={Y(v.lat)} r={3.2} fill={delayColor(v.delay_s)} opacity={0.85} onMouseEnter={() => setHover(v)} onMouseLeave={() => setHover(null)} />
+            <circle key={i} cx={X(v.lon)} cy={Y(v.lat)} r={route && v.route === route ? 6 : 3.2} fill={delayColor(v.delay_s)} opacity={route ? (v.route === route ? 1 : 0.12) : 0.85} stroke={route && v.route === route ? 'var(--pg-win-fg)' : undefined} strokeWidth={1.5} onMouseEnter={() => setHover(v)} onMouseLeave={() => setHover(null)} />
           ))}
         </svg>
         {hover && (
@@ -138,17 +138,18 @@ export function Ops({ params }: AppProps) {
   }, [])
   const lastLag = runs.data?.runs.find((r) => r.lag_s != null)?.lag_s
 
+  const [q, setQ] = useState(typeof params.route === 'string' ? params.route.toUpperCase() : '')
   const sortedRoutes = useMemo(() => {
-    const r = [...(routes.data?.routes ?? [])].filter((x) => x.trips >= 2)
+    const r = [...(routes.data?.routes ?? [])].filter((x) => (q ? x.route.startsWith(q) : x.trips >= 2))
     return r.sort((a, b) => (sort === 'on_time_pct' ? a.on_time_pct - b.on_time_pct : ((b[sort] ?? 0) as number) - ((a[sort] ?? 0) as number)))
-  }, [routes.data, sort])
+  }, [routes.data, sort, q])
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ padding: 14 }}>
         <div className="pg-kpis">
           <div className="pg-kpi"><small>last run</small><b>{last ? <span className="pg-status" data-s={last.status} style={{ fontSize: 20 }}>{last.status}</span> : '–'}</b><small>{last ? `${last.job} · ${ago(Math.floor(last.started_at / 1000), nowS)}` : 'waiting for first run'}</small></div>
-          <div className="pg-kpi"><small>feed freshness</small><b>{lastLag != null ? `${lastLag}s` : '–'}</b><small>target under 180 s</small></div>
+          <div className="pg-kpi"><small>feed freshness</small><b>{lastLag != null ? `${Math.max(0, lastLag)}s` : '–'}</b><small>target under 180 s</small></div>
           <div className="pg-kpi"><small>success, 24 h</small><b>{h ? `${h.success_pct_24h}%` : '–'}</b><small>{h ? `${h.runs_24h} runs · ${h.by_status_24h.throttled ?? 0} throttled` : 'computed every 10 min'}</small></div>
           <div className="pg-kpi"><small>buses on the road</small><b>{l?.fleet?.vehicles ?? '–'}</b><small>{l?.fleet ? `${l.fleet.routes} routes` : ''}</small></div>
           <div className="pg-kpi"><small>median delay</small><b>{signedMinutes(l?.delays?.median_s)}</b><small>{l?.delays ? `p90 ${signedMinutes(l.delays.p90_s)} · ${l.delays.trips} buses` : ''}</small></div>
@@ -164,7 +165,22 @@ export function Ops({ params }: AppProps) {
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', padding: tab === 'runs' ? 0 : 14 }} className="pg-selectable">
         {live.error && !l && <p style={{ padding: 14, color: 'var(--pg-bad)' }}>Can&apos;t reach the pipeline right now ({live.error}).</p>}
         {tab === 'runs' && (runs.data ? <RunsTable runs={runs.data.runs} /> : <p className="pg-muted" style={{ padding: 14 }}>Loading runs…</p>)}
-        {tab === 'map' && (veh.data ? <BusMap vehicles={veh.data.vehicles} /> : <p className="pg-muted">Loading positions…</p>)}
+        {(tab === 'map' || tab === 'routes') && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, fontSize: 13 }}>
+            <span>Find a bus route</span>
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value.toUpperCase().replace(/\s+/g, ''))}
+              placeholder="e.g. 46A, 39A, E1"
+              aria-label="Filter by bus route"
+              className="pg-mono"
+              style={{ flex: '0 1 220px', padding: '6px 10px', borderRadius: 6, border: '1px solid var(--pg-border)', background: 'var(--pg-panel)', color: 'var(--pg-win-fg)' }}
+            />
+            {q && <button type="button" className="pg-btn pg-ghost" onClick={() => setQ('')}>clear</button>}
+            {q && veh.data && <span className="pg-muted">{veh.data.vehicles.filter((v) => v.route === q).length} buses on the road</span>}
+          </label>
+        )}
+        {tab === 'map' && (veh.data ? <BusMap vehicles={veh.data.vehicles} route={q} /> : <p className="pg-muted">Loading positions…</p>)}
         {tab === 'trends' && (
           <div style={{ display: 'grid', gap: 22 }}>
             <div>
