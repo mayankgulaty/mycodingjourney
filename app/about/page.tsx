@@ -50,7 +50,7 @@ export default function AboutPage() {
           </div>
         </div>
         <figure className="md:pt-16">
-          <img src="/me.jpg" alt="Mayank Gulaty" width={260} height={325} className="h-[325px] w-full max-w-[260px] rounded-lg object-cover" style={{ objectPosition: 'center 30%' }} />
+          <img src="/me.jpg" alt="Mayank Gulaty" width={260} height={325} className="h-[325px] w-full max-w-[260px] rounded-lg object-cover" style={{ objectPosition: '62% 35%' }} />
         </figure>
       </div>
 

@@ -121,7 +121,7 @@ export default async function HomePage() {
           </div>
         </div>
         <figure className="reveal hidden md:block" style={{ animationDelay: '300ms' }}>
-          <img src="/me.jpg" alt="Mayank Gulaty" width={220} height={275} className="h-[275px] w-[220px] rounded-lg object-cover" style={{ objectPosition: 'center 30%' }} />
+          <img src="/me.jpg" alt="Mayank Gulaty" width={220} height={275} className="h-[275px] w-[220px] rounded-lg object-cover" style={{ objectPosition: '62% 35%' }} />
         </figure>
       </section>
 
