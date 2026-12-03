@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Live Dublin bus pipeline. Separate Worker from the site.
+  // Deploy: cd pipeline && npx wrangler deploy
+  "name": "mcj-transit",
+  "main": "src/index.ts",
+  "account_id": "7967b6d2382946a984bf6045cba7e9a1",
+  "compatibility_date": "2026-11-04",
+  "workers_dev": true,
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mcj-transit", "database_id": "916fdbbc-d5b1-4e81-86e7-b4acb5ed029b" }
+  ],
+  "observability": { "enabled": true, "logs": { "enabled": true, "head_sampling_rate": 1 } }
+  // Secret: TFI_API_KEY (npx wrangler secret put TFI_API_KEY)
+}
