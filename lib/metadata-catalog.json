@@ -1,0 +1,2033 @@
+{
+ "generated_from": "pipeline/metadata/fields.yaml + vocab.ttl",
+ "triples": 1115,
+ "sources": [
+  {
+   "id": "tfi_vehicle_positions",
+   "title": "TFI GTFS-Realtime vehicle positions",
+   "publisher": "National Transport Authority (Transport for Ireland)",
+   "url": "https://api.nationaltransport.ie/gtfsr/v2/Vehicles",
+   "format": "GTFS-Realtime protobuf",
+   "refresh": "about every 30 seconds; read every 2 minutes (even minutes)",
+   "spec": "https://gtfs.org/realtime/reference/"
+  },
+  {
+   "id": "tfi_trip_updates",
+   "title": "TFI GTFS-Realtime trip updates",
+   "publisher": "National Transport Authority (Transport for Ireland)",
+   "url": "https://api.nationaltransport.ie/gtfsr/v2/TripUpdates",
+   "format": "GTFS-Realtime protobuf",
+   "refresh": "about every 30 seconds; read every 2 minutes (odd minutes)",
+   "spec": "https://gtfs.org/realtime/reference/"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "runs",
+   "kind": "table",
+   "title": "Pipeline runs",
+   "description": "One row per pipeline run, with its outcome and the data-quality checks it ran.",
+   "grain": "one row per run",
+   "key": [
+    "id"
+   ],
+   "retention": "14 days",
+   "derived_from": [
+    "tfi_vehicle_positions",
+    "tfi_trip_updates"
+   ],
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Sequential run number.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "job",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Which job the run was.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": "JobType",
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "started_at",
+     "type": "timestamp_ms",
+     "unit": "milliseconds",
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "When the run started (Unix time in milliseconds).",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "duration_ms",
+     "type": "integer",
+     "unit": "milliseconds",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "How long the run took end to end.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "The run's outcome.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": "RunStatus",
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "rows_in",
+     "type": "integer",
+     "unit": "count",
+     "nullable": true,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Rows decoded from the feed before any filtering.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "rows_out",
+     "type": "integer",
+     "unit": "count",
+     "nullable": true,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Rows kept after filtering (Dublin buses on the road",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "feed_ts",
+     "type": "timestamp_s",
+     "unit": "seconds",
+     "nullable": true,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "When the feed says its data was produced.",
+     "derived": null,
+     "source": "FeedHeader.timestamp",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "FeedHeader.timestamp"
+     ],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "lag_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "How old the feed was when the pipeline read it.",
+     "derived": "run start time minus feed_ts",
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "feed_fresh"
+     ],
+     "upstream": [],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "bytes",
+     "type": "integer",
+     "unit": "bytes",
+     "nullable": true,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Size of the protobuf payload downloaded.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "checks",
+     "type": "json",
+     "unit": null,
+     "nullable": true,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "The data-quality checks run, as a JSON list of {name, ok, detail}.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/runs"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "unit": null,
+     "nullable": true,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "The error message when a run failed; empty otherwise.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/runs"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fleet",
+   "kind": "table",
+   "title": "Fleet size over time",
+   "description": "How many buses were reporting, written by every vehicles run.",
+   "grain": "one row per feed snapshot",
+   "key": [
+    "ts"
+   ],
+   "retention": "90 days",
+   "derived_from": [
+    "tfi_vehicle_positions"
+   ],
+   "fields": [
+    {
+     "name": "ts",
+     "type": "timestamp_s",
+     "unit": "seconds",
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Feed time of the snapshot. Also the key",
+     "derived": null,
+     "source": "FeedHeader.timestamp",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "FeedHeader.timestamp"
+     ],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "vehicles",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Buses reporting inside Greater Dublin, with a valid, recent position and a trip attached.",
+     "derived": "count of vehicle positions inside the Dublin bounding box, under 10 minutes old, with a trip id",
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "coordinates_valid",
+      "positions_recent",
+      "trip_attached"
+     ],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "routes",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Distinct routes among those buses.",
+     "derived": null,
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "national",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Every vehicle in the national feed",
+     "derived": null,
+     "source": null,
+     "scope": "national",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "row_count_in_range"
+     ],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delays",
+   "kind": "table",
+   "title": "Network delay over time",
+   "description": "Delay statistics for Dublin buses on the road, written by every trip-updates run.",
+   "grain": "one row per feed snapshot",
+   "key": [
+    "ts"
+   ],
+   "retention": "90 days",
+   "derived_from": [
+    "tfi_trip_updates",
+    "snapshot_vehicles"
+   ],
+   "fields": [
+    {
+     "name": "ts",
+     "type": "timestamp_s",
+     "unit": "seconds",
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Feed time of the snapshot.",
+     "derived": null,
+     "source": "FeedHeader.timestamp",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "FeedHeader.timestamp"
+     ],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "trips",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Buses on Dublin roads matched to a trip update with a delay.",
+     "derived": null,
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "join_to_vehicles"
+     ],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "median_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "The typical bus's delay. Positive is late, negative is early.",
+     "derived": "median of TripUpdate.delay over matched trips, excluding cancelled trips and delays beyond 2 hours",
+     "source": "TripUpdate.delay",
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "delay_outliers"
+     ],
+     "upstream": [
+      "TripUpdate.delay"
+     ],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "p90_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "The delay that 1 bus in 10 matches or exceeds (90th percentile).",
+     "derived": null,
+     "source": "TripUpdate.delay",
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "TripUpdate.delay"
+     ],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "on_time_pct",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": true,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share of buses between 1 minute early and 5 minutes late. Empty when no buses were measured (from 14 Dec 2026; earlier rows store 0).",
+     "derived": null,
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": "DelayClass/on_time",
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "late5_pct",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": true,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share of buses more than 5 minutes late.",
+     "derived": null,
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "early_pct",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": true,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share of buses more than 1 minute early.",
+     "derived": null,
+     "source": null,
+     "scope": "dublin_on_road",
+     "vocabulary": null,
+     "vocabulary_concept": "DelayClass/early",
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "cancelled",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Trip updates marked CANCELED, across the whole country.",
+     "derived": null,
+     "source": "TripDescriptor.schedule_relationship",
+     "scope": "national",
+     "vocabulary": null,
+     "vocabulary_concept": "ScheduleRelationship/CANCELED",
+     "note": "Different scope from every other column in this table, which describes Dublin buses on the road. Don't divide it by trips.",
+     "checks": [],
+     "upstream": [
+      "TripDescriptor.schedule_relationship"
+     ],
+     "endpoints": [
+      "/v1/live",
+      "/v1/series"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "route_delays",
+   "kind": "table",
+   "title": "Delay by route",
+   "description": "Per-route delay, one bucket every 15 minutes.",
+   "grain": "one row per route per 15 minutes",
+   "key": [
+    "ts",
+    "route"
+   ],
+   "retention": "30 days",
+   "derived_from": [
+    "tfi_trip_updates",
+    "snapshot_vehicles"
+   ],
+   "fields": [
+    {
+     "name": "ts",
+     "type": "timestamp_s",
+     "unit": "seconds",
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Start of the 15-minute bucket.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [],
+     "pages": []
+    },
+    {
+     "name": "route",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": "^[A-Z0-9]{1,5}$",
+     "definition": "The public route name, like 46A or E1.",
+     "derived": "route_id with its \"#…\" suffix removed, split on \"_\" or \" \", second part kept",
+     "source": "TripDescriptor.route_id",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "route_id_format"
+     ],
+     "upstream": [
+      "TripDescriptor.route_id"
+     ],
+     "endpoints": [
+      "/v1/export/route_delays.csv"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "trips",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 1,
+     "max": null,
+     "pattern": null,
+     "definition": "Buses on the route matched to a trip update.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [],
+     "pages": []
+    },
+    {
+     "name": "median_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "The route's typical delay.",
+     "derived": null,
+     "source": "TripUpdate.delay",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "TripUpdate.delay"
+     ],
+     "endpoints": [
+      "/v1/export/route_delays.csv"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "p90_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "The route's 90th-percentile delay.",
+     "derived": null,
+     "source": "TripUpdate.delay",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "TripUpdate.delay"
+     ],
+     "endpoints": [],
+     "pages": []
+    },
+    {
+     "name": "on_time_pct",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": false,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share of the route's buses between 1 minute early and 5 minutes late.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/export/route_delays.csv"
+     ],
+     "pages": [
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snapshot_vehicles",
+   "kind": "snapshot",
+   "title": "Latest bus positions",
+   "description": "The latest position of every Dublin bus on the road. Overwritten every vehicles run; never kept as history.",
+   "grain": "one record per bus",
+   "key": null,
+   "retention": "latest only",
+   "derived_from": [
+    "tfi_vehicle_positions"
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": "^[A-Z0-9]{1,5}$",
+     "definition": "Public route name (normalised).",
+     "derived": null,
+     "source": "TripDescriptor.route_id",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "route_id_format"
+     ],
+     "upstream": [
+      "TripDescriptor.route_id"
+     ],
+     "endpoints": [
+      "/v1/vehicles"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "lat",
+     "type": "decimal",
+     "unit": "degrees",
+     "nullable": false,
+     "min": 53.2,
+     "max": 53.62,
+     "pattern": null,
+     "definition": "Latitude, rounded to 5 decimal places (about 1 m).",
+     "derived": null,
+     "source": "Position.latitude",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "coordinates_valid"
+     ],
+     "upstream": [
+      "Position.latitude"
+     ],
+     "endpoints": [
+      "/v1/vehicles"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "lon",
+     "type": "decimal",
+     "unit": "degrees",
+     "nullable": false,
+     "min": -6.65,
+     "max": -5.95,
+     "pattern": null,
+     "definition": "Longitude, rounded to 5 decimal places.",
+     "derived": null,
+     "source": "Position.longitude",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "coordinates_valid"
+     ],
+     "upstream": [
+      "Position.longitude"
+     ],
+     "endpoints": [
+      "/v1/vehicles"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "bearing",
+     "type": "integer",
+     "unit": "degrees",
+     "nullable": true,
+     "min": 0,
+     "max": 360,
+     "pattern": null,
+     "definition": "Direction of travel, clockwise from north.",
+     "derived": null,
+     "source": "Position.bearing",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "Position.bearing"
+     ],
+     "endpoints": [
+      "/v1/vehicles"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "trip_id",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "The scheduled trip the bus is running. Used to join to trip updates.",
+     "derived": null,
+     "source": "TripDescriptor.trip_id",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [
+      "trip_attached"
+     ],
+     "upstream": [
+      "TripDescriptor.trip_id"
+     ],
+     "endpoints": [],
+     "pages": []
+    }
+   ]
+  },
+  {
+   "id": "snapshot_routes",
+   "kind": "snapshot",
+   "title": "Latest delay by route",
+   "description": "The route table from the latest trip-updates run.",
+   "grain": "one record per route",
+   "key": null,
+   "retention": "latest only",
+   "derived_from": [
+    "tfi_trip_updates",
+    "snapshot_vehicles"
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": "^[A-Z0-9]{1,5}$",
+     "definition": "Public route name.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/routes"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "trips",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 1,
+     "max": null,
+     "pattern": null,
+     "definition": "Buses on the route with a delay.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/routes"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "median_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "Typical delay.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/routes"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "p90_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": true,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "90th-percentile delay.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/routes"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "on_time_pct",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": false,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share on time.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/routes"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snapshot_trip_delay",
+   "kind": "snapshot",
+   "title": "Latest delay by trip",
+   "description": "The current delay of every matched trip, used to colour buses on the map.",
+   "grain": "one record per trip",
+   "key": null,
+   "retention": "latest only",
+   "derived_from": [
+    "tfi_trip_updates",
+    "snapshot_vehicles"
+   ],
+   "fields": [
+    {
+     "name": "trip_id",
+     "type": "string",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "The trip.",
+     "derived": null,
+     "source": "TripDescriptor.trip_id",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "TripDescriptor.trip_id"
+     ],
+     "endpoints": [],
+     "pages": []
+    },
+    {
+     "name": "delay_s",
+     "type": "integer",
+     "unit": "seconds",
+     "nullable": false,
+     "min": -7200,
+     "max": 7200,
+     "pattern": null,
+     "definition": "The trip's current delay.",
+     "derived": null,
+     "source": "TripUpdate.delay",
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [
+      "TripUpdate.delay"
+     ],
+     "endpoints": [
+      "/v1/vehicles"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snapshot_health",
+   "kind": "snapshot",
+   "title": "Pipeline health",
+   "description": "Health numbers recomputed every 10 minutes from the runs table, so the site reads a handful of values instead of a day of history.",
+   "grain": "one record, latest only",
+   "key": null,
+   "retention": "latest only",
+   "derived_from": [
+    "runs"
+   ],
+   "fields": [
+    {
+     "name": "ts",
+     "type": "timestamp_s",
+     "unit": "seconds",
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "When the health numbers were computed.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "runs_24h",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Runs started in the last 24 hours",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "by_status_24h",
+     "type": "json",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Runs in the last 24 hours, counted by status: an object keyed by RunStatus notation.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": "RunStatus",
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "success_pct_24h",
+     "type": "decimal",
+     "unit": "percent",
+     "nullable": false,
+     "min": 0,
+     "max": 100,
+     "pattern": null,
+     "definition": "Share of the last 24 hours' runs that loaded data.",
+     "derived": "(ok + warn) / all runs, so throttled and failed runs both count against it",
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": "\"Success\" means data was loaded, even if a check warned. Throttled runs lower it, though they are a planned outcome of the source's rate limit.",
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "first_run_at",
+     "type": "timestamp_ms",
+     "unit": "milliseconds",
+     "nullable": true,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Start of the oldest run still in the runs table.",
+     "derived": "MIN(runs.started_at)",
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": "Not the first run ever. runs keeps 14 days, so from 17 Dec 2026 this is the oldest retained run.",
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "total_runs",
+     "type": "integer",
+     "unit": "count",
+     "nullable": false,
+     "min": 0,
+     "max": null,
+     "pattern": null,
+     "definition": "Runs still in the runs table.",
+     "derived": "COUNT(*) over runs",
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": "Not a lifetime total. runs keeps 14 days, so this stops growing at about 20,000.",
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    },
+    {
+     "name": "jobs",
+     "type": "json",
+     "unit": null,
+     "nullable": false,
+     "min": null,
+     "max": null,
+     "pattern": null,
+     "definition": "Average and longest run time per job over 24 hours, excluding throttled runs: a list of {job, avg_ms, max_ms}.",
+     "derived": null,
+     "source": null,
+     "scope": null,
+     "vocabulary": null,
+     "vocabulary_concept": null,
+     "note": null,
+     "checks": [],
+     "upstream": [],
+     "endpoints": [
+      "/v1/live"
+     ],
+     "pages": [
+      "Homepage live map",
+      "Live pipeline case study",
+      "Playground: ops console, SQL lab, terminal"
+     ]
+    }
+   ]
+  }
+ ],
+ "endpoints": [
+  {
+   "id": "api_live",
+   "path": "/v1/live",
+   "title": "Live summary",
+   "consumers": [
+    "page_home",
+    "page_case_study",
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "fleet.vehicles",
+     "from": "fleet.vehicles"
+    },
+    {
+     "name": "fleet.routes",
+     "from": "fleet.routes"
+    },
+    {
+     "name": "fleet.national",
+     "from": "fleet.national"
+    },
+    {
+     "name": "delays.median_s",
+     "from": "delays.median_s"
+    },
+    {
+     "name": "delays.p90_s",
+     "from": "delays.p90_s"
+    },
+    {
+     "name": "delays.on_time_pct",
+     "from": "delays.on_time_pct"
+    },
+    {
+     "name": "delays.cancelled",
+     "from": "delays.cancelled"
+    },
+    {
+     "name": "fleet.ts",
+     "from": "fleet.ts"
+    },
+    {
+     "name": "delays.ts",
+     "from": "delays.ts"
+    },
+    {
+     "name": "delays.trips",
+     "from": "delays.trips"
+    },
+    {
+     "name": "delays.late5_pct",
+     "from": "delays.late5_pct"
+    },
+    {
+     "name": "delays.early_pct",
+     "from": "delays.early_pct"
+    },
+    {
+     "name": "last_run.id",
+     "from": "runs.id"
+    },
+    {
+     "name": "last_run.job",
+     "from": "runs.job"
+    },
+    {
+     "name": "last_run.started_at",
+     "from": "runs.started_at"
+    },
+    {
+     "name": "last_run.duration_ms",
+     "from": "runs.duration_ms"
+    },
+    {
+     "name": "last_run.status",
+     "from": "runs.status"
+    },
+    {
+     "name": "last_run.error",
+     "from": "runs.error"
+    },
+    {
+     "name": "health.ts",
+     "from": "snapshot_health.ts"
+    },
+    {
+     "name": "health.runs_24h",
+     "from": "snapshot_health.runs_24h"
+    },
+    {
+     "name": "health.by_status_24h",
+     "from": "snapshot_health.by_status_24h"
+    },
+    {
+     "name": "health.success_pct_24h",
+     "from": "snapshot_health.success_pct_24h"
+    },
+    {
+     "name": "health.first_run_at",
+     "from": "snapshot_health.first_run_at"
+    },
+    {
+     "name": "health.total_runs",
+     "from": "snapshot_health.total_runs"
+    },
+    {
+     "name": "health.jobs",
+     "from": "snapshot_health.jobs"
+    },
+    {
+     "name": "now",
+     "from": "runs.started_at",
+     "note": "The API's own clock (Unix seconds) when it answered, so clients can work out how old each figure is."
+    }
+   ]
+  },
+  {
+   "id": "api_vehicles",
+   "path": "/v1/vehicles",
+   "title": "Bus positions with delay",
+   "consumers": [
+    "page_home",
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "from": "snapshot_vehicles.route"
+    },
+    {
+     "name": "lat",
+     "from": "snapshot_vehicles.lat"
+    },
+    {
+     "name": "lon",
+     "from": "snapshot_vehicles.lon"
+    },
+    {
+     "name": "bearing",
+     "from": "snapshot_vehicles.bearing"
+    },
+    {
+     "name": "delay_s",
+     "from": "snapshot_trip_delay.delay_s",
+     "note": "Joined on trip_id; empty when the trip has no delay yet. Positions and delays can be up to 2 minutes apart, because the two feeds are read on alternate minutes."
+    }
+   ]
+  },
+  {
+   "id": "api_routes",
+   "path": "/v1/routes",
+   "title": "Delay by route",
+   "consumers": [
+    "page_home",
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "from": "snapshot_routes.route"
+    },
+    {
+     "name": "trips",
+     "from": "snapshot_routes.trips"
+    },
+    {
+     "name": "median_s",
+     "from": "snapshot_routes.median_s"
+    },
+    {
+     "name": "p90_s",
+     "from": "snapshot_routes.p90_s"
+    },
+    {
+     "name": "on_time_pct",
+     "from": "snapshot_routes.on_time_pct"
+    }
+   ]
+  },
+  {
+   "id": "api_runs",
+   "path": "/v1/runs",
+   "title": "Run history",
+   "consumers": [
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "job",
+     "from": "runs.job"
+    },
+    {
+     "name": "status",
+     "from": "runs.status"
+    },
+    {
+     "name": "lag_s",
+     "from": "runs.lag_s"
+    },
+    {
+     "name": "duration_ms",
+     "from": "runs.duration_ms"
+    },
+    {
+     "name": "checks",
+     "from": "runs.checks"
+    },
+    {
+     "name": "id",
+     "from": "runs.id"
+    },
+    {
+     "name": "started_at",
+     "from": "runs.started_at"
+    },
+    {
+     "name": "rows_in",
+     "from": "runs.rows_in"
+    },
+    {
+     "name": "rows_out",
+     "from": "runs.rows_out"
+    },
+    {
+     "name": "feed_ts",
+     "from": "runs.feed_ts"
+    },
+    {
+     "name": "bytes",
+     "from": "runs.bytes"
+    },
+    {
+     "name": "error",
+     "from": "runs.error"
+    }
+   ]
+  },
+  {
+   "id": "api_series",
+   "path": "/v1/series",
+   "title": "Time series",
+   "consumers": [
+    "page_case_study",
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "fleet.vehicles",
+     "from": "fleet.vehicles"
+    },
+    {
+     "name": "delays.median_s",
+     "from": "delays.median_s"
+    },
+    {
+     "name": "delays.on_time_pct",
+     "from": "delays.on_time_pct"
+    },
+    {
+     "name": "fleet.ts",
+     "from": "fleet.ts"
+    },
+    {
+     "name": "fleet.routes",
+     "from": "fleet.routes"
+    },
+    {
+     "name": "delays.ts",
+     "from": "delays.ts"
+    },
+    {
+     "name": "delays.trips",
+     "from": "delays.trips"
+    },
+    {
+     "name": "delays.p90_s",
+     "from": "delays.p90_s"
+    },
+    {
+     "name": "delays.late5_pct",
+     "from": "delays.late5_pct"
+    },
+    {
+     "name": "delays.cancelled",
+     "from": "delays.cancelled"
+    }
+   ]
+  },
+  {
+   "id": "api_export_route_delays",
+   "path": "/v1/export/route_delays.csv",
+   "title": "Route delay export (CSV)",
+   "consumers": [
+    "page_playground"
+   ],
+   "fields": [
+    {
+     "name": "route",
+     "from": "route_delays.route"
+    },
+    {
+     "name": "median_s",
+     "from": "route_delays.median_s"
+    },
+    {
+     "name": "on_time_pct",
+     "from": "route_delays.on_time_pct"
+    }
+   ]
+  }
+ ],
+ "consumers": [
+  {
+   "id": "page_home",
+   "title": "Homepage live map",
+   "url": "https://www.mycodingjourney.com/"
+  },
+  {
+   "id": "page_case_study",
+   "title": "Live pipeline case study",
+   "url": "https://www.mycodingjourney.com/projects/case-studies/live-transit-pipeline"
+  },
+  {
+   "id": "page_playground",
+   "title": "Playground: ops console, SQL lab, terminal",
+   "url": "https://www.mycodingjourney.com/playground"
+  }
+ ],
+ "checks": [
+  {
+   "id": "feed_fresh",
+   "job": "both",
+   "rule": "feed is under 180 s old"
+  },
+  {
+   "id": "row_count_in_range",
+   "job": "both",
+   "rule": "rows between a lower bound for the Dublin hour (expected_volume.json, learned from history) and a fixed ceiling (4,000 vehicles, 12,000 trip updates)"
+  },
+  {
+   "id": "coordinates_valid",
+   "job": "vehicles",
+   "rule": "at most 2% of positions outside Ireland or missing"
+  },
+  {
+   "id": "unique_vehicle_ids",
+   "job": "vehicles",
+   "rule": "no duplicate vehicle ids"
+  },
+  {
+   "id": "trip_attached",
+   "job": "vehicles",
+   "rule": "at least 70% of vehicles carry a trip"
+  },
+  {
+   "id": "route_id_format",
+   "job": "vehicles",
+   "rule": "at most 5% of route ids in an unexpected shape (normalised either way)"
+  },
+  {
+   "id": "positions_recent",
+   "job": "vehicles",
+   "rule": "at most 25% of positions older than 10 minutes"
+  },
+  {
+   "id": "delay_outliers",
+   "job": "trip_updates",
+   "rule": "at most 5% of delays beyond ±2 hours (excluded)"
+  },
+  {
+   "id": "unique_trip_ids",
+   "job": "trip_updates",
+   "rule": "no repeated (trip id, service date); ADDED trips without an id counted separately"
+  },
+  {
+   "id": "join_to_vehicles",
+   "job": "trip_updates",
+   "rule": "at least half of Dublin buses on the road match a trip update (passes when none are on the road)"
+  }
+ ],
+ "vocabularies": [
+  {
+   "id": "DelayClass",
+   "label": "Delay class",
+   "definition": "How a bus is doing against its timetable. Thresholds apply to the delay in seconds (positive is late).",
+   "concepts": [
+    {
+     "notation": "early",
+     "label": "Early",
+     "definition": "More than 1 minute early (delay below -60 s).",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "late",
+     "label": "Late",
+     "definition": "More than 5 minutes late (delay above 300 s).",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "late_15_plus",
+     "label": "More than 15 minutes late",
+     "definition": "",
+     "broader": "late",
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "late_5_15",
+     "label": "5 to 15 minutes late",
+     "definition": "",
+     "broader": "late",
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "on_time",
+     "label": "On time",
+     "definition": "Between 1 minute early and 5 minutes late (-60 s to 300 s).",
+     "broader": null,
+     "deprecated": false,
+     "note": "A common industry band; operators and regulators use different ones, so state the band wherever a percentage is shown."
+    }
+   ]
+  },
+  {
+   "id": "JobType",
+   "label": "Job type",
+   "definition": "Which scheduled job a run belongs to.",
+   "concepts": [
+    {
+     "notation": "maintenance",
+     "label": "Maintenance",
+     "definition": "Nightly retention job at 03:07 UTC.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "trip_updates",
+     "label": "Trip updates",
+     "definition": "Reads the trip-updates feed (delays) on odd minutes.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "vehicles",
+     "label": "Vehicle positions",
+     "definition": "Reads the vehicle-positions feed on even minutes.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "RunStatus",
+   "label": "Run status",
+   "definition": "The outcome of one pipeline run.",
+   "concepts": [
+    {
+     "notation": "fail",
+     "label": "Failed",
+     "definition": "Nothing was loaded: the feed could not be read or decoded, or the load failed.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "ok",
+     "label": "OK",
+     "definition": "Data loaded and every data-quality check passed.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "throttled",
+     "label": "Throttled",
+     "definition": "The feed answered 429 (too many requests); the run backed off and loaded nothing.",
+     "broader": null,
+     "deprecated": false,
+     "note": "Not a failure of the pipeline: an expected outcome of the source's rate limit."
+    },
+    {
+     "notation": "warn",
+     "label": "Warning",
+     "definition": "Data loaded, but at least one data-quality check failed.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "id": "ScheduleRelationship",
+   "label": "Trip schedule relationship (GTFS-Realtime)",
+   "definition": "How a real-time trip relates to the published timetable.",
+   "concepts": [
+    {
+     "notation": "0",
+     "label": "SCHEDULED",
+     "definition": "A trip that runs to its timetable.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "1",
+     "label": "ADDED",
+     "definition": "An extra trip added on the day.",
+     "broader": null,
+     "deprecated": true,
+     "note": "In the TFI feed these trips can arrive without a trip_id. A uniqueness check keyed on trip_id must count them separately, or they look like duplicates."
+    },
+    {
+     "notation": "2",
+     "label": "UNSCHEDULED",
+     "definition": "A trip running with no timetable, such as a frequency-based service.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "3",
+     "label": "CANCELED",
+     "definition": "A timetabled trip that will not run.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "5",
+     "label": "REPLACEMENT",
+     "definition": "A trip that replaces a timetabled one.",
+     "broader": null,
+     "deprecated": false,
+     "note": "Experimental in the spec, kept for backwards compatibility only."
+    },
+    {
+     "notation": "6",
+     "label": "DUPLICATED",
+     "definition": "A new trip that copies an existing one with a different start time.",
+     "broader": null,
+     "deprecated": false,
+     "note": "Experimental in the spec."
+    },
+    {
+     "notation": "7",
+     "label": "DELETED",
+     "definition": "A trip removed from the timetable that riders should not be shown.",
+     "broader": null,
+     "deprecated": false,
+     "note": "Experimental in the spec."
+    },
+    {
+     "notation": "8",
+     "label": "NEW",
+     "definition": "A brand-new trip not in the timetable.",
+     "broader": null,
+     "deprecated": false,
+     "note": "Experimental in the spec."
+    }
+   ]
+  },
+  {
+   "id": "Scope",
+   "label": "Measurement scope",
+   "definition": "Which vehicles a figure describes. Figures with different scopes must not be combined.",
+   "concepts": [
+    {
+     "notation": "dublin_on_road",
+     "label": "Dublin buses on the road",
+     "definition": "Buses inside the Greater Dublin box, with a valid position under 10 minutes old and a trip attached.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    },
+    {
+     "notation": "national",
+     "label": "National feed",
+     "definition": "Everything in the national feed, before filtering.",
+     "broader": null,
+     "deprecated": false,
+     "note": null
+    }
+   ]
+  }
+ ]
+}

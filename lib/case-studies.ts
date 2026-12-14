@@ -9,6 +9,13 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: 'transit-metadata',
+    title: 'Describing data so people can trust it',
+    blurb: 'A metadata catalog for my live pipeline: field registry, controlled vocabularies, SHACL validation and lineage. It found six real problems, including alerts that fired every night for nothing.',
+    tags: ['Metadata', 'Knowledge graph', 'SKOS', 'SHACL', 'Data quality', 'Python'],
+    kind: 'data',
+  },
+  {
     slug: 'live-transit-pipeline',
     title: 'A production pipeline, running on this site',
     blurb: 'Every minute: pull Dublin’s live bus feed, decode it, check data quality, load it, and record every run. Cloudflare Workers and D1, €0 a month.',

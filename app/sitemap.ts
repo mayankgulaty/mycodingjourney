@@ -10,6 +10,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: 'w
   { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/projects', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/projects/case-studies/live-transit-pipeline', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/projects/case-studies/transit-metadata', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/projects/case-studies/dublin-bus-pipeline', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/projects/case-studies/transit-delay-prediction', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/projects/case-studies/route-optimization', priority: 0.6, changeFrequency: 'monthly' },

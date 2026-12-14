@@ -5,6 +5,7 @@ import { EXPERIENCE, ROLES_WANTED, SKILL_GROUPS, type RoleKey } from '@/lib/prof
 
 const EVIDENCE: Record<RoleKey, { title: string; text: string; href: string; external?: boolean }[]> = {
   data: [
+    { title: 'A metadata catalog for live data', text: 'Every field’s meaning, valid values and lineage in one place, checked against the real data. It found six problems, including alerts that fired every night for nothing.', href: '/projects/case-studies/transit-metadata' },
     { title: 'Warehouse migration at Citi', text: 'Leading the move of a bank’s old data warehouse to the cloud (AWS and Snowflake): moving the data, modelling it, and keeping it correct.', href: '/about' },
     { title: 'Live Dublin bus data on this site', text: 'A system I built that collects every Dublin bus’s position and delay each minute, checks the data and stores it, by itself.', href: '/projects/case-studies/live-transit-pipeline' },
     { title: 'Its control room', text: 'Every run of that system, whether its checks passed, and a map you can filter by bus route.', href: '/playground?open=ops' },

@@ -1,0 +1,1305 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mcj: <https://www.mycodingjourney.com/meta/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix voc: <https://www.mycodingjourney.com/meta/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mcj:catalog a dcat:Catalog ;
+    dct:creator "Mayank Gulaty" ;
+    dct:title "mcj-transit metadata catalog"@en ;
+    dcat:dataset <https://www.mycodingjourney.com/meta/dataset/delays>,
+        <https://www.mycodingjourney.com/meta/dataset/fleet>,
+        <https://www.mycodingjourney.com/meta/dataset/route_delays>,
+        <https://www.mycodingjourney.com/meta/dataset/runs>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_health>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_routes>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_trip_delay>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    dcat:service <https://www.mycodingjourney.com/meta/service/api_export_route_delays>,
+        <https://www.mycodingjourney.com/meta/service/api_live>,
+        <https://www.mycodingjourney.com/meta/service/api_routes>,
+        <https://www.mycodingjourney.com/meta/service/api_runs>,
+        <https://www.mycodingjourney.com/meta/service/api_series>,
+        <https://www.mycodingjourney.com/meta/service/api_vehicles> .
+
+<https://www.mycodingjourney.com/meta/check/unique_trip_ids> a dqv:Metric ;
+    skos:definition "no repeated (trip id, service date); ADDED trips without an id counted separately"@en ;
+    skos:prefLabel "unique_trip_ids" ;
+    mcj:job "trip_updates" .
+
+<https://www.mycodingjourney.com/meta/check/unique_vehicle_ids> a dqv:Metric ;
+    skos:definition "no duplicate vehicle ids"@en ;
+    skos:prefLabel "unique_vehicle_ids" ;
+    mcj:job "vehicles" .
+
+<https://www.mycodingjourney.com/meta/consumer/page_case_study> a schema:WebPage ;
+    dct:title "Live pipeline case study"@en ;
+    schema:url <https://www.mycodingjourney.com/projects/case-studies/live-transit-pipeline> ;
+    mcj:reads <https://www.mycodingjourney.com/meta/service/api_live>,
+        <https://www.mycodingjourney.com/meta/service/api_series> .
+
+<https://www.mycodingjourney.com/meta/consumer/page_home> a schema:WebPage ;
+    dct:title "Homepage live map"@en ;
+    schema:url <https://www.mycodingjourney.com/> ;
+    mcj:reads <https://www.mycodingjourney.com/meta/service/api_live>,
+        <https://www.mycodingjourney.com/meta/service/api_routes>,
+        <https://www.mycodingjourney.com/meta/service/api_vehicles> .
+
+<https://www.mycodingjourney.com/meta/consumer/page_playground> a schema:WebPage ;
+    dct:title "Playground: ops console, SQL lab, terminal"@en ;
+    schema:url <https://www.mycodingjourney.com/playground> ;
+    mcj:reads <https://www.mycodingjourney.com/meta/service/api_export_route_delays>,
+        <https://www.mycodingjourney.com/meta/service/api_live>,
+        <https://www.mycodingjourney.com/meta/service/api_routes>,
+        <https://www.mycodingjourney.com/meta/service/api_runs>,
+        <https://www.mycodingjourney.com/meta/service/api_series>,
+        <https://www.mycodingjourney.com/meta/service/api_vehicles> .
+
+<https://www.mycodingjourney.com/meta/field/api_export_route_delays.median_s> a mcj:Field ;
+    rdfs:label "median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_export_route_delays> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/route_delays.median_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_export_route_delays.on_time_pct> a mcj:Field ;
+    rdfs:label "on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_export_route_delays> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/route_delays.on_time_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_export_route_delays.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_export_route_delays> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/route_delays.route> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.cancelled> a mcj:Field ;
+    rdfs:label "delays.cancelled" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.cancelled> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.early_pct> a mcj:Field ;
+    rdfs:label "delays.early_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.early_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.late5_pct> a mcj:Field ;
+    rdfs:label "delays.late5_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.late5_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.median_s> a mcj:Field ;
+    rdfs:label "delays.median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.median_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.on_time_pct> a mcj:Field ;
+    rdfs:label "delays.on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.on_time_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.p90_s> a mcj:Field ;
+    rdfs:label "delays.p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.p90_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.trips> a mcj:Field ;
+    rdfs:label "delays.trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.trips> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.delays.ts> a mcj:Field ;
+    rdfs:label "delays.ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.fleet.national> a mcj:Field ;
+    rdfs:label "fleet.national" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.national> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.fleet.routes> a mcj:Field ;
+    rdfs:label "fleet.routes" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.routes> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.fleet.ts> a mcj:Field ;
+    rdfs:label "fleet.ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.fleet.vehicles> a mcj:Field ;
+    rdfs:label "fleet.vehicles" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.vehicles> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.by_status_24h> a mcj:Field ;
+    rdfs:label "health.by_status_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.by_status_24h> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.first_run_at> a mcj:Field ;
+    rdfs:label "health.first_run_at" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.first_run_at> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.jobs> a mcj:Field ;
+    rdfs:label "health.jobs" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.jobs> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.runs_24h> a mcj:Field ;
+    rdfs:label "health.runs_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.runs_24h> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.success_pct_24h> a mcj:Field ;
+    rdfs:label "health.success_pct_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.success_pct_24h> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.total_runs> a mcj:Field ;
+    rdfs:label "health.total_runs" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.total_runs> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.health.ts> a mcj:Field ;
+    rdfs:label "health.ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_health.ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.duration_ms> a mcj:Field ;
+    rdfs:label "last_run.duration_ms" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.duration_ms> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.error> a mcj:Field ;
+    rdfs:label "last_run.error" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.error> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.id> a mcj:Field ;
+    rdfs:label "last_run.id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.id> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.job> a mcj:Field ;
+    rdfs:label "last_run.job" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.job> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.started_at> a mcj:Field ;
+    rdfs:label "last_run.started_at" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.started_at> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.last_run.status> a mcj:Field ;
+    rdfs:label "last_run.status" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.status> .
+
+<https://www.mycodingjourney.com/meta/field/api_live.now> a mcj:Field ;
+    rdfs:label "now" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_live> ;
+    skos:note "The API's own clock (Unix seconds) when it answered, so clients can work out how old each figure is." ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.started_at> .
+
+<https://www.mycodingjourney.com/meta/field/api_routes.median_s> a mcj:Field ;
+    rdfs:label "median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_routes> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_routes.median_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_routes.on_time_pct> a mcj:Field ;
+    rdfs:label "on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_routes> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_routes.on_time_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_routes.p90_s> a mcj:Field ;
+    rdfs:label "p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_routes> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_routes.p90_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_routes.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_routes> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_routes.route> .
+
+<https://www.mycodingjourney.com/meta/field/api_routes.trips> a mcj:Field ;
+    rdfs:label "trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_routes> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_routes.trips> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.bytes> a mcj:Field ;
+    rdfs:label "bytes" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.bytes> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.checks> a mcj:Field ;
+    rdfs:label "checks" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.checks> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.duration_ms> a mcj:Field ;
+    rdfs:label "duration_ms" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.duration_ms> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.error> a mcj:Field ;
+    rdfs:label "error" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.error> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.feed_ts> a mcj:Field ;
+    rdfs:label "feed_ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.feed_ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.id> a mcj:Field ;
+    rdfs:label "id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.id> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.job> a mcj:Field ;
+    rdfs:label "job" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.job> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.lag_s> a mcj:Field ;
+    rdfs:label "lag_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.lag_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.rows_in> a mcj:Field ;
+    rdfs:label "rows_in" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.rows_in> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.rows_out> a mcj:Field ;
+    rdfs:label "rows_out" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.rows_out> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.started_at> a mcj:Field ;
+    rdfs:label "started_at" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.started_at> .
+
+<https://www.mycodingjourney.com/meta/field/api_runs.status> a mcj:Field ;
+    rdfs:label "status" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_runs> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/runs.status> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.cancelled> a mcj:Field ;
+    rdfs:label "delays.cancelled" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.cancelled> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.late5_pct> a mcj:Field ;
+    rdfs:label "delays.late5_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.late5_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.median_s> a mcj:Field ;
+    rdfs:label "delays.median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.median_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.on_time_pct> a mcj:Field ;
+    rdfs:label "delays.on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.on_time_pct> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.p90_s> a mcj:Field ;
+    rdfs:label "delays.p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.p90_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.trips> a mcj:Field ;
+    rdfs:label "delays.trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.trips> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.delays.ts> a mcj:Field ;
+    rdfs:label "delays.ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/delays.ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.fleet.routes> a mcj:Field ;
+    rdfs:label "fleet.routes" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.routes> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.fleet.ts> a mcj:Field ;
+    rdfs:label "fleet.ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.ts> .
+
+<https://www.mycodingjourney.com/meta/field/api_series.fleet.vehicles> a mcj:Field ;
+    rdfs:label "fleet.vehicles" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_series> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/fleet.vehicles> .
+
+<https://www.mycodingjourney.com/meta/field/api_vehicles.bearing> a mcj:Field ;
+    rdfs:label "bearing" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_vehicles> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_vehicles.bearing> .
+
+<https://www.mycodingjourney.com/meta/field/api_vehicles.delay_s> a mcj:Field ;
+    rdfs:label "delay_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_vehicles> ;
+    skos:note "Joined on trip_id; empty when the trip has no delay yet. Positions and delays can be up to 2 minutes apart, because the two feeds are read on alternate minutes." ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_trip_delay.delay_s> .
+
+<https://www.mycodingjourney.com/meta/field/api_vehicles.lat> a mcj:Field ;
+    rdfs:label "lat" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_vehicles> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_vehicles.lat> .
+
+<https://www.mycodingjourney.com/meta/field/api_vehicles.lon> a mcj:Field ;
+    rdfs:label "lon" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_vehicles> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_vehicles.lon> .
+
+<https://www.mycodingjourney.com/meta/field/api_vehicles.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/service/api_vehicles> ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/field/snapshot_vehicles.route> .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.p90_s> a mcj:Field ;
+    rdfs:label "p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "The route's 90th-percentile delay."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.trips> a mcj:Field ;
+    rdfs:label "trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "Buses on the route matched to a trip update."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 1 ;
+    mcj:nullable false ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_trip_delay.trip_id> a mcj:Field ;
+    rdfs:label "trip_id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_trip_delay> ;
+    skos:definition "The trip."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.trip_id> ;
+    mcj:datatype xsd:string ;
+    mcj:logicalType "string" ;
+    mcj:nullable false .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_vehicles.trip_id> a mcj:Field ;
+    rdfs:label "trip_id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    skos:definition "The scheduled trip the bus is running. Used to join to trip updates."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.trip_id> ;
+    mcj:datatype xsd:string ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/trip_attached> ;
+    mcj:logicalType "string" ;
+    mcj:nullable false .
+
+voc:JobType-maintenance a skos:Concept ;
+    skos:definition "Nightly retention job at 03:07 UTC."@en ;
+    skos:inScheme voc:JobType ;
+    skos:notation "maintenance" ;
+    skos:prefLabel "Maintenance"@en ;
+    skos:topConceptOf voc:JobType .
+
+voc:JobType-trip_updates a skos:Concept ;
+    skos:definition "Reads the trip-updates feed (delays) on odd minutes."@en ;
+    skos:inScheme voc:JobType ;
+    skos:notation "trip_updates" ;
+    skos:prefLabel "Trip updates"@en ;
+    skos:topConceptOf voc:JobType .
+
+voc:JobType-vehicles a skos:Concept ;
+    skos:definition "Reads the vehicle-positions feed on even minutes."@en ;
+    skos:inScheme voc:JobType ;
+    skos:notation "vehicles" ;
+    skos:prefLabel "Vehicle positions"@en ;
+    skos:topConceptOf voc:JobType .
+
+voc:RunStatus-fail a skos:Concept ;
+    skos:definition "Nothing was loaded: the feed could not be read or decoded, or the load failed."@en ;
+    skos:inScheme voc:RunStatus ;
+    skos:notation "fail" ;
+    skos:prefLabel "Failed"@en ;
+    skos:topConceptOf voc:RunStatus .
+
+voc:RunStatus-ok a skos:Concept ;
+    skos:definition "Data loaded and every data-quality check passed."@en ;
+    skos:inScheme voc:RunStatus ;
+    skos:notation "ok" ;
+    skos:prefLabel "OK"@en ;
+    skos:topConceptOf voc:RunStatus .
+
+voc:RunStatus-throttled a skos:Concept ;
+    skos:definition "The feed answered 429 (too many requests); the run backed off and loaded nothing."@en ;
+    skos:inScheme voc:RunStatus ;
+    skos:notation "throttled" ;
+    skos:prefLabel "Throttled"@en ;
+    skos:scopeNote "Not a failure of the pipeline: an expected outcome of the source's rate limit."@en ;
+    skos:topConceptOf voc:RunStatus .
+
+voc:RunStatus-warn a skos:Concept ;
+    skos:definition "Data loaded, but at least one data-quality check failed."@en ;
+    skos:inScheme voc:RunStatus ;
+    skos:notation "warn" ;
+    skos:prefLabel "Warning"@en ;
+    skos:topConceptOf voc:RunStatus .
+
+voc:ScheduleRelationship-ADDED a skos:Concept ;
+    owl:deprecated true ;
+    skos:changeNote "Deprecated in the spec because its behaviour was never specified; DUPLICATED or NEW are the replacements. The TFI feed still sends it."@en ;
+    skos:definition "An extra trip added on the day."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "1" ;
+    skos:prefLabel "ADDED"@en ;
+    skos:scopeNote "In the TFI feed these trips can arrive without a trip_id. A uniqueness check keyed on trip_id must count them separately, or they look like duplicates."@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-DELETED a skos:Concept ;
+    skos:definition "A trip removed from the timetable that riders should not be shown."@en ;
+    skos:editorialNote "Experimental in the spec."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "7" ;
+    skos:prefLabel "DELETED"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-DUPLICATED a skos:Concept ;
+    skos:definition "A new trip that copies an existing one with a different start time."@en ;
+    skos:editorialNote "Experimental in the spec."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "6" ;
+    skos:prefLabel "DUPLICATED"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-NEW a skos:Concept ;
+    skos:definition "A brand-new trip not in the timetable."@en ;
+    skos:editorialNote "Experimental in the spec."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "8" ;
+    skos:prefLabel "NEW"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-REPLACEMENT a skos:Concept ;
+    skos:definition "A trip that replaces a timetabled one."@en ;
+    skos:editorialNote "Experimental in the spec, kept for backwards compatibility only."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "5" ;
+    skos:prefLabel "REPLACEMENT"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-SCHEDULED a skos:Concept ;
+    skos:definition "A trip that runs to its timetable."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "0" ;
+    skos:prefLabel "SCHEDULED"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+voc:ScheduleRelationship-UNSCHEDULED a skos:Concept ;
+    skos:definition "A trip running with no timetable, such as a frequency-based service."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "2" ;
+    skos:prefLabel "UNSCHEDULED"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+<https://www.mycodingjourney.com/meta/check/delay_outliers> a dqv:Metric ;
+    skos:definition "at most 5% of delays beyond ±2 hours (excluded)"@en ;
+    skos:prefLabel "delay_outliers" ;
+    mcj:job "trip_updates" .
+
+<https://www.mycodingjourney.com/meta/check/feed_fresh> a dqv:Metric ;
+    skos:definition "feed is under 180 s old"@en ;
+    skos:prefLabel "feed_fresh" ;
+    mcj:job "both" .
+
+<https://www.mycodingjourney.com/meta/check/join_to_vehicles> a dqv:Metric ;
+    skos:definition "at least half of Dublin buses on the road match a trip update (passes when none are on the road)"@en ;
+    skos:prefLabel "join_to_vehicles" ;
+    mcj:job "trip_updates" .
+
+<https://www.mycodingjourney.com/meta/check/positions_recent> a dqv:Metric ;
+    skos:definition "at most 25% of positions older than 10 minutes"@en ;
+    skos:prefLabel "positions_recent" ;
+    mcj:job "vehicles" .
+
+<https://www.mycodingjourney.com/meta/check/row_count_in_range> a dqv:Metric ;
+    skos:definition "rows between a lower bound for the Dublin hour (expected_volume.json, learned from history) and a fixed ceiling (4,000 vehicles, 12,000 trip updates)"@en ;
+    skos:prefLabel "row_count_in_range" ;
+    mcj:job "both" .
+
+<https://www.mycodingjourney.com/meta/distribution/tfi_trip_updates> a dcat:Distribution ;
+    dct:format "GTFS-Realtime protobuf" ;
+    dcat:accessURL <https://api.nationaltransport.ie/gtfsr/v2/TripUpdates> .
+
+<https://www.mycodingjourney.com/meta/distribution/tfi_vehicle_positions> a dcat:Distribution ;
+    dct:format "GTFS-Realtime protobuf" ;
+    dcat:accessURL <https://api.nationaltransport.ie/gtfsr/v2/Vehicles> .
+
+<https://www.mycodingjourney.com/meta/field/delays.early_pct> a mcj:Field ;
+    rdfs:label "early_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Share of buses more than 1 minute early."@en ;
+    mcj:concept voc:DelayClass-early ;
+    mcj:datatype xsd:decimal ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/fleet.national> a mcj:Field ;
+    rdfs:label "national" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/fleet> ;
+    skos:definition "Every vehicle in the national feed"@en ;
+    mcj:datatype xsd:integer ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/row_count_in_range> ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:scope voc:Scope-national ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.median_s> a mcj:Field ;
+    rdfs:label "median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "The route's typical delay."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.on_time_pct> a mcj:Field ;
+    rdfs:label "on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "Share of the route's buses between 1 minute early and 5 minutes late."@en ;
+    mcj:datatype xsd:decimal ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.ts> a mcj:Field ;
+    rdfs:label "ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "Start of the 15-minute bucket."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_s" ;
+    mcj:nullable false ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/runs.bytes> a mcj:Field ;
+    rdfs:label "bytes" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "Size of the protobuf payload downloaded."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:unit "bytes" .
+
+<https://www.mycodingjourney.com/meta/field/runs.checks> a mcj:Field ;
+    rdfs:label "checks" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "The data-quality checks run, as a JSON list of {name, ok, detail}."@en ;
+    mcj:datatype rdf:JSON ;
+    mcj:logicalType "json" ;
+    mcj:nullable true .
+
+<https://www.mycodingjourney.com/meta/field/runs.feed_ts> a mcj:Field ;
+    rdfs:label "feed_ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "When the feed says its data was produced."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/FeedHeader.timestamp> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_s" ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/runs.lag_s> a mcj:Field ;
+    rdfs:label "lag_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "How old the feed was when the pipeline read it."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:derivation "run start time minus feed_ts" ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/feed_fresh> ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/runs.rows_in> a mcj:Field ;
+    rdfs:label "rows_in" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "Rows decoded from the feed before any filtering."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/runs.rows_out> a mcj:Field ;
+    rdfs:label "rows_out" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "Rows kept after filtering (Dublin buses on the road"@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.by_status_24h> a mcj:Field ;
+    rdfs:label "by_status_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Runs in the last 24 hours, counted by status: an object keyed by RunStatus notation."@en ;
+    mcj:datatype rdf:JSON ;
+    mcj:logicalType "json" ;
+    mcj:nullable false ;
+    mcj:vocabulary voc:RunStatus .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.first_run_at> a mcj:Field ;
+    rdfs:label "first_run_at" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Start of the oldest run still in the runs table."@en ;
+    skos:note "Not the first run ever. runs keeps 14 days, so from 17 Dec 2026 this is the oldest retained run." ;
+    mcj:datatype xsd:integer ;
+    mcj:derivation "MIN(runs.started_at)" ;
+    mcj:logicalType "timestamp_ms" ;
+    mcj:nullable true ;
+    mcj:unit "milliseconds" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.jobs> a mcj:Field ;
+    rdfs:label "jobs" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Average and longest run time per job over 24 hours, excluding throttled runs: a list of {job, avg_ms, max_ms}."@en ;
+    mcj:datatype rdf:JSON ;
+    mcj:logicalType "json" ;
+    mcj:nullable false .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.runs_24h> a mcj:Field ;
+    rdfs:label "runs_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Runs started in the last 24 hours"@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.success_pct_24h> a mcj:Field ;
+    rdfs:label "success_pct_24h" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Share of the last 24 hours' runs that loaded data."@en ;
+    skos:note "\"Success\" means data was loaded, even if a check warned. Throttled runs lower it, though they are a planned outcome of the source's rate limit." ;
+    mcj:datatype xsd:decimal ;
+    mcj:derivation "(ok + warn) / all runs, so throttled and failed runs both count against it" ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.total_runs> a mcj:Field ;
+    rdfs:label "total_runs" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "Runs still in the runs table."@en ;
+    skos:note "Not a lifetime total. runs keeps 14 days, so this stops growing at about 20,000." ;
+    mcj:datatype xsd:integer ;
+    mcj:derivation "COUNT(*) over runs" ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_health.ts> a mcj:Field ;
+    rdfs:label "ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_health> ;
+    skos:definition "When the health numbers were computed."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_s" ;
+    mcj:nullable false ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_routes.median_s> a mcj:Field ;
+    rdfs:label "median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> ;
+    skos:definition "Typical delay."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_routes.on_time_pct> a mcj:Field ;
+    rdfs:label "on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> ;
+    skos:definition "Share on time."@en ;
+    mcj:datatype xsd:decimal ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_routes.p90_s> a mcj:Field ;
+    rdfs:label "p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> ;
+    skos:definition "90th-percentile delay."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_routes.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> ;
+    skos:definition "Public route name."@en ;
+    mcj:datatype xsd:string ;
+    mcj:logicalType "string" ;
+    mcj:nullable false ;
+    mcj:pattern "^[A-Z0-9]{1,5}$" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_routes.trips> a mcj:Field ;
+    rdfs:label "trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> ;
+    skos:definition "Buses on the route with a delay."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 1 ;
+    mcj:nullable false ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_trip_delay.delay_s> a mcj:Field ;
+    rdfs:label "delay_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_trip_delay> ;
+    skos:definition "The trip's current delay."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable false ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_vehicles.bearing> a mcj:Field ;
+    rdfs:label "bearing" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    skos:definition "Direction of travel, clockwise from north."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/Position.bearing> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 360 ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:unit "degrees" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_vehicles.lat> a mcj:Field ;
+    rdfs:label "lat" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    skos:definition "Latitude, rounded to 5 decimal places (about 1 m)."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/Position.latitude> ;
+    mcj:datatype xsd:decimal ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/coordinates_valid> ;
+    mcj:logicalType "decimal" ;
+    mcj:max 5.362e+01 ;
+    mcj:min 5.32e+01 ;
+    mcj:nullable false ;
+    mcj:unit "degrees" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_vehicles.lon> a mcj:Field ;
+    rdfs:label "lon" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    skos:definition "Longitude, rounded to 5 decimal places."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/Position.longitude> ;
+    mcj:datatype xsd:decimal ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/coordinates_valid> ;
+    mcj:logicalType "decimal" ;
+    mcj:max -5.95e+00 ;
+    mcj:min -6.65e+00 ;
+    mcj:nullable false ;
+    mcj:unit "degrees" .
+
+<https://www.mycodingjourney.com/meta/field/snapshot_vehicles.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> ;
+    skos:definition "Public route name (normalised)."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.route_id> ;
+    mcj:datatype xsd:string ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/route_id_format> ;
+    mcj:logicalType "string" ;
+    mcj:nullable false ;
+    mcj:pattern "^[A-Z0-9]{1,5}$" .
+
+<https://www.mycodingjourney.com/meta/sourcefield/Position.bearing> a mcj:SourceField ;
+    rdfs:label "Position.bearing" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+<https://www.mycodingjourney.com/meta/sourcefield/Position.latitude> a mcj:SourceField ;
+    rdfs:label "Position.latitude" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+<https://www.mycodingjourney.com/meta/sourcefield/Position.longitude> a mcj:SourceField ;
+    rdfs:label "Position.longitude" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+<https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.schedule_relationship> a mcj:SourceField ;
+    rdfs:label "TripDescriptor.schedule_relationship" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> .
+
+voc:DelayClass-early a skos:Concept ;
+    skos:definition "More than 1 minute early (delay below -60 s)."@en ;
+    skos:inScheme voc:DelayClass ;
+    skos:notation "early" ;
+    skos:prefLabel "Early"@en ;
+    skos:topConceptOf voc:DelayClass ;
+    mcj:maxExclusive -60 .
+
+voc:DelayClass-late_15_plus a skos:Concept ;
+    skos:broader voc:DelayClass-late ;
+    skos:inScheme voc:DelayClass ;
+    skos:notation "late_15_plus" ;
+    skos:prefLabel "More than 15 minutes late"@en ;
+    mcj:minExclusive 900 .
+
+voc:DelayClass-late_5_15 a skos:Concept ;
+    skos:broader voc:DelayClass-late ;
+    skos:inScheme voc:DelayClass ;
+    skos:notation "late_5_15" ;
+    skos:prefLabel "5 to 15 minutes late"@en ;
+    mcj:maxInclusive 900 ;
+    mcj:minExclusive 300 .
+
+voc:DelayClass-on_time a skos:Concept ;
+    skos:altLabel "Punctual"@en ;
+    skos:definition "Between 1 minute early and 5 minutes late (-60 s to 300 s)."@en ;
+    skos:inScheme voc:DelayClass ;
+    skos:notation "on_time" ;
+    skos:prefLabel "On time"@en ;
+    skos:scopeNote "A common industry band; operators and regulators use different ones, so state the band wherever a percentage is shown."@en ;
+    skos:topConceptOf voc:DelayClass ;
+    mcj:maxInclusive 300 ;
+    mcj:minInclusive -60 .
+
+voc:ScheduleRelationship-CANCELED a skos:Concept ;
+    skos:definition "A timetabled trip that will not run."@en ;
+    skos:inScheme voc:ScheduleRelationship ;
+    skos:notation "3" ;
+    skos:prefLabel "CANCELED"@en ;
+    skos:topConceptOf voc:ScheduleRelationship .
+
+<https://www.mycodingjourney.com/meta/check/route_id_format> a dqv:Metric ;
+    skos:definition "at most 5% of route ids in an unexpected shape (normalised either way)"@en ;
+    skos:prefLabel "route_id_format" ;
+    mcj:job "vehicles" .
+
+<https://www.mycodingjourney.com/meta/check/trip_attached> a dqv:Metric ;
+    skos:definition "at least 70% of vehicles carry a trip"@en ;
+    skos:prefLabel "trip_attached" ;
+    mcj:job "vehicles" .
+
+<https://www.mycodingjourney.com/meta/field/delays.cancelled> a mcj:Field ;
+    rdfs:label "cancelled" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Trip updates marked CANCELED, across the whole country."@en ;
+    skos:note "Different scope from every other column in this table, which describes Dublin buses on the road. Don't divide it by trips." ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.schedule_relationship> ;
+    mcj:concept voc:ScheduleRelationship-CANCELED ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:scope voc:Scope-national ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/delays.late5_pct> a mcj:Field ;
+    rdfs:label "late5_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Share of buses more than 5 minutes late."@en ;
+    mcj:datatype xsd:decimal ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/delays.median_s> a mcj:Field ;
+    rdfs:label "median_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "The typical bus's delay. Positive is late, negative is early."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> ;
+    mcj:datatype xsd:integer ;
+    mcj:derivation "median of TripUpdate.delay over matched trips, excluding cancelled trips and delays beyond 2 hours" ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/delay_outliers> ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/delays.on_time_pct> a mcj:Field ;
+    rdfs:label "on_time_pct" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Share of buses between 1 minute early and 5 minutes late. Empty when no buses were measured (from 14 Dec 2026; earlier rows store 0)."@en ;
+    mcj:concept voc:DelayClass-on_time ;
+    mcj:datatype xsd:decimal ;
+    mcj:logicalType "decimal" ;
+    mcj:max 100 ;
+    mcj:min 0 ;
+    mcj:nullable true ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "percent" .
+
+<https://www.mycodingjourney.com/meta/field/delays.p90_s> a mcj:Field ;
+    rdfs:label "p90_s" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "The delay that 1 bus in 10 matches or exceeds (90th percentile)."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:max 7200 ;
+    mcj:min -7200 ;
+    mcj:nullable true ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/delays.trips> a mcj:Field ;
+    rdfs:label "trips" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Buses on Dublin roads matched to a trip update with a delay."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/join_to_vehicles> ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/fleet.routes> a mcj:Field ;
+    rdfs:label "routes" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/fleet> ;
+    skos:definition "Distinct routes among those buses."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/fleet.vehicles> a mcj:Field ;
+    rdfs:label "vehicles" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/fleet> ;
+    skos:definition "Buses reporting inside Greater Dublin, with a valid, recent position and a trip attached."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:derivation "count of vehicle positions inside the Dublin bounding box, under 10 minutes old, with a trip id" ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/coordinates_valid>,
+        <https://www.mycodingjourney.com/meta/check/positions_recent>,
+        <https://www.mycodingjourney.com/meta/check/trip_attached> ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:scope voc:Scope-dublin_on_road ;
+    mcj:unit "count" .
+
+<https://www.mycodingjourney.com/meta/field/route_delays.route> a mcj:Field ;
+    rdfs:label "route" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/route_delays> ;
+    skos:definition "The public route name, like 46A or E1."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.route_id> ;
+    mcj:datatype xsd:string ;
+    mcj:derivation "route_id with its \"#…\" suffix removed, split on \"_\" or \" \", second part kept" ;
+    mcj:guardedBy <https://www.mycodingjourney.com/meta/check/route_id_format> ;
+    mcj:logicalType "string" ;
+    mcj:nullable false ;
+    mcj:pattern "^[A-Z0-9]{1,5}$" .
+
+<https://www.mycodingjourney.com/meta/field/runs.duration_ms> a mcj:Field ;
+    rdfs:label "duration_ms" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "How long the run took end to end."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:min 0 ;
+    mcj:nullable false ;
+    mcj:unit "milliseconds" .
+
+<https://www.mycodingjourney.com/meta/field/runs.error> a mcj:Field ;
+    rdfs:label "error" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "The error message when a run failed; empty otherwise."@en ;
+    mcj:datatype xsd:string ;
+    mcj:logicalType "string" ;
+    mcj:nullable true .
+
+<https://www.mycodingjourney.com/meta/field/runs.job> a mcj:Field ;
+    rdfs:label "job" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "Which job the run was."@en ;
+    mcj:datatype xsd:string ;
+    mcj:logicalType "string" ;
+    mcj:nullable false ;
+    mcj:vocabulary voc:JobType .
+
+<https://www.mycodingjourney.com/meta/field/runs.status> a mcj:Field ;
+    rdfs:label "status" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "The run's outcome."@en ;
+    mcj:datatype xsd:string ;
+    mcj:logicalType "string" ;
+    mcj:nullable false ;
+    mcj:vocabulary voc:RunStatus .
+
+<https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.route_id> a mcj:SourceField ;
+    rdfs:label "TripDescriptor.route_id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+<https://www.mycodingjourney.com/meta/sourcefield/TripDescriptor.trip_id> a mcj:SourceField ;
+    rdfs:label "TripDescriptor.trip_id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+voc:DelayClass-late a skos:Concept ;
+    skos:definition "More than 5 minutes late (delay above 300 s)."@en ;
+    skos:inScheme voc:DelayClass ;
+    skos:narrower voc:DelayClass-late_15_plus,
+        voc:DelayClass-late_5_15 ;
+    skos:notation "late" ;
+    skos:prefLabel "Late"@en ;
+    skos:topConceptOf voc:DelayClass ;
+    mcj:minExclusive 300 .
+
+voc:Scope-national a skos:Concept ;
+    skos:definition "Everything in the national feed, before filtering."@en ;
+    skos:inScheme voc:Scope ;
+    skos:notation "national" ;
+    skos:prefLabel "National feed"@en ;
+    skos:topConceptOf voc:Scope .
+
+<https://www.mycodingjourney.com/meta/check/coordinates_valid> a dqv:Metric ;
+    skos:definition "at most 2% of positions outside Ireland or missing"@en ;
+    skos:prefLabel "coordinates_valid" ;
+    mcj:job "vehicles" .
+
+<https://www.mycodingjourney.com/meta/field/delays.ts> a mcj:Field ;
+    rdfs:label "ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/delays> ;
+    skos:definition "Feed time of the snapshot."@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/FeedHeader.timestamp> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_s" ;
+    mcj:nullable false ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/fleet.ts> a mcj:Field ;
+    rdfs:label "ts" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/fleet> ;
+    skos:definition "Feed time of the snapshot. Also the key"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/sourcefield/FeedHeader.timestamp> ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_s" ;
+    mcj:nullable false ;
+    mcj:unit "seconds" .
+
+<https://www.mycodingjourney.com/meta/field/runs.id> a mcj:Field ;
+    rdfs:label "id" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "Sequential run number."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "integer" ;
+    mcj:nullable false .
+
+<https://www.mycodingjourney.com/meta/field/runs.started_at> a mcj:Field ;
+    rdfs:label "started_at" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    skos:definition "When the run started (Unix time in milliseconds)."@en ;
+    mcj:datatype xsd:integer ;
+    mcj:logicalType "timestamp_ms" ;
+    mcj:nullable false ;
+    mcj:unit "milliseconds" .
+
+<https://www.mycodingjourney.com/meta/sourcefield/FeedHeader.timestamp> a mcj:SourceField ;
+    rdfs:label "FeedHeader.timestamp" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> .
+
+<https://www.mycodingjourney.com/meta/dataset/snapshot_trip_delay> a dcat:Dataset,
+        mcj:Snapshot ;
+    dct:description "The current delay of every matched trip, used to colour buses on the map."@en ;
+    dct:title "Latest delay by trip"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> ;
+    mcj:grain "one record per trip" ;
+    mcj:retention "latest only" .
+
+voc:Scope a skos:ConceptScheme ;
+    skos:definition "Which vehicles a figure describes. Figures with different scopes must not be combined."@en ;
+    skos:prefLabel "Measurement scope"@en .
+
+<https://www.mycodingjourney.com/meta/service/api_export_route_delays> a dcat:DataService ;
+    dct:title "Route delay export (CSV)"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/export/route_delays.csv> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/route_delays> .
+
+<https://www.mycodingjourney.com/meta/sourcefield/TripUpdate.delay> a mcj:SourceField ;
+    rdfs:label "TripUpdate.delay" ;
+    dct:isPartOf <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> .
+
+<https://www.mycodingjourney.com/meta/dataset/fleet> a dcat:Dataset,
+        mcj:Table ;
+    dct:description "How many buses were reporting, written by every vehicles run."@en ;
+    dct:title "Fleet size over time"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> ;
+    mcj:grain "one row per feed snapshot" ;
+    mcj:key <https://www.mycodingjourney.com/meta/field/fleet.ts> ;
+    mcj:retention "90 days" .
+
+<https://www.mycodingjourney.com/meta/dataset/snapshot_routes> a dcat:Dataset,
+        mcj:Snapshot ;
+    dct:description "The route table from the latest trip-updates run."@en ;
+    dct:title "Latest delay by route"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> ;
+    mcj:grain "one record per route" ;
+    mcj:retention "latest only" .
+
+voc:JobType a skos:ConceptScheme ;
+    skos:definition "Which scheduled job a run belongs to."@en ;
+    skos:prefLabel "Job type"@en .
+
+<https://www.mycodingjourney.com/meta/dataset/route_delays> a dcat:Dataset,
+        mcj:Table ;
+    dct:description "Per-route delay, one bucket every 15 minutes."@en ;
+    dct:title "Delay by route"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> ;
+    mcj:grain "one row per route per 15 minutes" ;
+    mcj:key <https://www.mycodingjourney.com/meta/field/route_delays.route>,
+        <https://www.mycodingjourney.com/meta/field/route_delays.ts> ;
+    mcj:retention "30 days" .
+
+<https://www.mycodingjourney.com/meta/service/api_routes> a dcat:DataService ;
+    dct:title "Delay by route"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/routes> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/snapshot_routes> .
+
+<https://www.mycodingjourney.com/meta/service/api_vehicles> a dcat:DataService ;
+    dct:title "Bus positions with delay"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/vehicles> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/snapshot_trip_delay>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> .
+
+voc:DelayClass a skos:ConceptScheme ;
+    skos:definition "How a bus is doing against its timetable. Thresholds apply to the delay in seconds (positive is late)."@en ;
+    skos:prefLabel "Delay class"@en .
+
+voc:Scope-dublin_on_road a skos:Concept ;
+    skos:definition "Buses inside the Greater Dublin box, with a valid position under 10 minutes old and a trip attached."@en ;
+    skos:inScheme voc:Scope ;
+    skos:notation "dublin_on_road" ;
+    skos:prefLabel "Dublin buses on the road"@en ;
+    skos:topConceptOf voc:Scope .
+
+<https://www.mycodingjourney.com/meta/dataset/snapshot_health> a dcat:Dataset,
+        mcj:Snapshot ;
+    dct:description "Health numbers recomputed every 10 minutes from the runs table, so the site reads a handful of values instead of a day of history."@en ;
+    dct:title "Pipeline health"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/runs> ;
+    mcj:grain "one record, latest only" ;
+    mcj:retention "latest only" .
+
+<https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> a dcat:Dataset,
+        mcj:SourceFeed ;
+    dct:conformsTo <https://gtfs.org/realtime/reference/> ;
+    dct:publisher "National Transport Authority (Transport for Ireland)" ;
+    dct:title "TFI GTFS-Realtime vehicle positions"@en ;
+    dcat:distribution <https://www.mycodingjourney.com/meta/distribution/tfi_vehicle_positions> ;
+    mcj:refresh "about every 30 seconds; read every 2 minutes (even minutes)" .
+
+<https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> a dcat:Dataset,
+        mcj:SourceFeed ;
+    dct:conformsTo <https://gtfs.org/realtime/reference/> ;
+    dct:publisher "National Transport Authority (Transport for Ireland)" ;
+    dct:title "TFI GTFS-Realtime trip updates"@en ;
+    dcat:distribution <https://www.mycodingjourney.com/meta/distribution/tfi_trip_updates> ;
+    mcj:refresh "about every 30 seconds; read every 2 minutes (odd minutes)" .
+
+voc:RunStatus a skos:ConceptScheme ;
+    dct:creator "Mayank Gulaty" ;
+    skos:definition "The outcome of one pipeline run."@en ;
+    skos:prefLabel "Run status"@en .
+
+<https://www.mycodingjourney.com/meta/dataset/delays> a dcat:Dataset,
+        mcj:Table ;
+    dct:description "Delay statistics for Dublin buses on the road, written by every trip-updates run."@en ;
+    dct:title "Network delay over time"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates> ;
+    mcj:grain "one row per feed snapshot" ;
+    mcj:key <https://www.mycodingjourney.com/meta/field/delays.ts> ;
+    mcj:retention "90 days" .
+
+<https://www.mycodingjourney.com/meta/dataset/snapshot_vehicles> a dcat:Dataset,
+        mcj:Snapshot ;
+    dct:description "The latest position of every Dublin bus on the road. Overwritten every vehicles run; never kept as history."@en ;
+    dct:title "Latest bus positions"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> ;
+    mcj:grain "one record per bus" ;
+    mcj:retention "latest only" .
+
+<https://www.mycodingjourney.com/meta/service/api_series> a dcat:DataService ;
+    dct:title "Time series"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/series> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/delays>,
+        <https://www.mycodingjourney.com/meta/dataset/fleet> .
+
+<https://www.mycodingjourney.com/meta/service/api_runs> a dcat:DataService ;
+    dct:title "Run history"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/runs> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/runs> .
+
+<https://www.mycodingjourney.com/meta/dataset/runs> a dcat:Dataset,
+        mcj:Table ;
+    dct:description "One row per pipeline run, with its outcome and the data-quality checks it ran."@en ;
+    dct:title "Pipeline runs"@en ;
+    prov:wasDerivedFrom <https://www.mycodingjourney.com/meta/dataset/tfi_trip_updates>,
+        <https://www.mycodingjourney.com/meta/dataset/tfi_vehicle_positions> ;
+    mcj:grain "one row per run" ;
+    mcj:key <https://www.mycodingjourney.com/meta/field/runs.id> ;
+    mcj:retention "14 days" .
+
+voc:ScheduleRelationship a skos:ConceptScheme ;
+    dct:source <https://github.com/google/transit/blob/master/gtfs-realtime/proto/gtfs-realtime.proto> ;
+    skos:definition "How a real-time trip relates to the published timetable."@en ;
+    skos:prefLabel "Trip schedule relationship (GTFS-Realtime)"@en .
+
+<https://www.mycodingjourney.com/meta/service/api_live> a dcat:DataService ;
+    dct:title "Live summary"@en ;
+    dcat:endpointURL <https://mcj-transit.mayankgulaty.workers.dev/v1/live> ;
+    dcat:servesDataset <https://www.mycodingjourney.com/meta/dataset/delays>,
+        <https://www.mycodingjourney.com/meta/dataset/fleet>,
+        <https://www.mycodingjourney.com/meta/dataset/runs>,
+        <https://www.mycodingjourney.com/meta/dataset/snapshot_health> .
+

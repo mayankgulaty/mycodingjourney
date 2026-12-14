@@ -45,7 +45,7 @@ function Diagram() {
 
 const CHECKS = [
   ['feed_fresh', 'The feed header is less than 3 minutes old. A stale feed is the most common silent failure in real-time data.'],
-  ['row_count_in_range', 'Between 200 and 4,000 vehicles nationwide. Zero rows is an outage; ten times the usual is a bug.'],
+  ['row_count_in_range', 'Between a lower bound for the hour of the Dublin day, learned from history, and 4,000 vehicles. One fixed minimum made every night-time run warn; see the metadata case study.'],
   ['coordinates_valid', 'Fewer than 2% of positions fall outside Ireland or are missing.'],
   ['route_id_format', 'Route IDs in an unexpected shape are counted, then normalised. Upstream format drift should be visible, not silent.'],
   ['unique_vehicle_ids / unique_trip_ids', 'Duplicates would double-count buses and skew every average.'],
@@ -108,7 +108,7 @@ export default async function LivePipelineCaseStudy() {
         <div>
           <h3 className="font-medium">What the real feed taught me on day one</h3>
           <p className="mt-2 text-muted-foreground">
-            The first run flagged 92 &ldquo;duplicate&rdquo; trips. They weren&apos;t duplicates: they were extra services the operator had added that day, which the GTFS-Realtime spec allows to have no trip ID at all. The fix was to key trips on ID plus service date and count unkeyed added trips separately. Checks need testing against real data too. The same afternoon, the SQL Lab showed a route called &ldquo;1 13 c a#1&rdquo;: route 13&apos;s ID arrives with spaces where every other route has underscores. The parser now normalises both, and a <code className="font-mono text-sm">route_id_format</code> check counts IDs in unexpected shapes on every run.
+            The first run flagged 92 &ldquo;duplicate&rdquo; trips. They weren&apos;t duplicates: they were extra services the operator had added that day. They arrive marked ADDED, a value the GTFS-Realtime spec has since deprecated because its behaviour was never specified, and in this feed they carry no trip ID. The fix was to key trips on ID plus service date and count unkeyed added trips separately. Checks need testing against real data too. The same afternoon, the SQL Lab showed a route called &ldquo;1 13 c a#1&rdquo;: route 13&apos;s ID arrives with spaces where every other route has underscores. The parser now normalises both, and a <code className="font-mono text-sm">route_id_format</code> check counts IDs in unexpected shapes on every run.
           </p>
         </div>
         <div>
@@ -150,6 +150,7 @@ export default async function LivePipelineCaseStudy() {
 
       <div className="mt-16 flex flex-wrap gap-3">
         <Link href="/playground?open=ops" className="btn-primary">Open the ops console <ArrowRight className="h-4 w-4" /></Link>
+        <Link href="/projects/case-studies/transit-metadata" className="btn-secondary">Its metadata catalog</Link>
         <Link href="/playground?open=sql" className="btn-secondary">Query the data with SQL</Link>
         <a href="https://github.com/mayankgulaty/mycodingjourney/tree/main/pipeline" className="btn-secondary" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
       </div>

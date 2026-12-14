@@ -19,6 +19,12 @@ export const metadata: Metadata = {
 
 const WRITEUPS = [
   {
+    href: '/projects/case-studies/transit-metadata',
+    title: 'Describing data so people can trust it',
+    blurb: 'A catalog that says what every field means and where it comes from, then checks the live data against it. It found six real problems.',
+    tags: ['Metadata', 'Knowledge graph', 'Data quality'],
+  },
+  {
     href: '/projects/case-studies/live-transit-pipeline',
     title: 'How the live bus data on this site works',
     blurb: 'The system behind the numbers above: how it collects, checks and stores the data every minute, for free.',

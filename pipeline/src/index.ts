@@ -11,6 +11,8 @@
  * freshness and failed checks. A small read-only JSON/CSV API serves the site.
  */
 import { decodeTripUpdates, decodeVehicles, routeName, standardRouteId, type TripUpdateRow, type VehicleRow } from './gtfsrt'
+// Expected feed volume for each Dublin hour, learned from history by metadata/tools/expected_volume.py.
+import expected from '../metadata/expected_volume.json'
 
 export interface Env {
   DB: D1Database
@@ -22,6 +24,10 @@ const FEED = 'https://api.nationaltransport.ie/gtfsr/v2'
 const DUBLIN = { latMin: 53.2, latMax: 53.62, lonMin: -6.65, lonMax: -5.95 }
 const IRELAND = { latMin: 51.3, latMax: 55.5, lonMin: -10.8, lonMax: -5.3 }
 const MAX_ABS_DELAY_S = 2 * 3600
+
+const dublinHour = (ms: number) => Number(new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', hour: 'numeric', hourCycle: 'h23' }).format(ms)) % 24
+/** Lower bound on rows for this hour of the Dublin day; service is far smaller at night than at noon. */
+const minRows = (job: 'vehicles' | 'trip_updates', ms: number) => expected.min_rows[job][dublinHour(ms)]
 
 interface Check {
   name: string
@@ -99,7 +105,11 @@ async function runVehicles(env: Env, run: RunRecord) {
 
   run.checks = [
     { name: 'feed_fresh', ok: run.lag_s !== null && run.lag_s < 180, detail: `feed is ${run.lag_s ?? '?'} s old (limit 180 s)` },
-    { name: 'row_count_in_range', ok: rows.length >= 200 && rows.length <= 4000, detail: `${rows.length} vehicles nationwide (expected 200 to 4,000)` },
+    {
+      name: 'row_count_in_range',
+      ok: rows.length >= minRows('vehicles', run.started_at) && rows.length <= 4000,
+      detail: `${rows.length} vehicles nationwide (expected ${minRows('vehicles', run.started_at)} to 4,000 at ${dublinHour(run.started_at)}:00)`,
+    },
     { name: 'coordinates_valid', ok: badCoords <= rows.length * 0.02, detail: `${badCoords} positions outside Ireland or missing` },
     { name: 'unique_vehicle_ids', ok: dupes === 0, detail: `${dupes} duplicate vehicle ids` },
     { name: 'trip_attached', ok: withTrip >= rows.length * 0.7, detail: `${pct(withTrip, rows.length)}% of vehicles carry a trip` },
@@ -137,9 +147,10 @@ function stats(delays: number[]) {
     n: s.length,
     median: quantile(s, 0.5),
     p90: quantile(s, 0.9),
-    onTimePct: pct(onTime, s.length),
-    late5Pct: pct(s.filter((d) => d > 300).length, s.length),
-    earlyPct: pct(s.filter((d) => d < -60).length, s.length),
+    // With no buses measured the answer is unknown, not 0%: store NULL so charts and averages skip it.
+    onTimePct: s.length ? pct(onTime, s.length) : null,
+    late5Pct: s.length ? pct(s.filter((d) => d > 300).length, s.length) : null,
+    earlyPct: s.length ? pct(s.filter((d) => d < -60).length, s.length) : null,
   }
 }
 
@@ -163,7 +174,7 @@ async function runTripUpdates(env: Env, run: RunRecord, nowMs: number) {
   let unkeyed = 0
   const matched: { trip: TripUpdateRow; route: string; delay: number }[] = []
   for (const r of rows) {
-    // ADDED trips (extra services) may legally have no trip id, so they can't be duplicates.
+    // ADDED trips (extra services; a deprecated GTFS-RT value) arrive with no trip id in this feed, so they cannot be duplicates.
     // A trip id can run on two service dates around midnight, so the key is trip + date.
     if (!r.trip.tripId) {
       unkeyed++
@@ -187,10 +198,19 @@ async function runTripUpdates(env: Env, run: RunRecord, nowMs: number) {
 
   run.checks = [
     { name: 'feed_fresh', ok: run.lag_s !== null && run.lag_s < 180, detail: `feed is ${run.lag_s ?? '?'} s old (limit 180 s)` },
-    { name: 'row_count_in_range', ok: rows.length >= 500 && rows.length <= 12000, detail: `${rows.length} trip updates (expected 500 to 12,000)` },
+    {
+      name: 'row_count_in_range',
+      ok: rows.length >= minRows('trip_updates', nowMs) && rows.length <= 12000,
+      detail: `${rows.length} trip updates (expected ${minRows('trip_updates', nowMs)} to 12,000 at ${dublinHour(nowMs)}:00)`,
+    },
     { name: 'delay_outliers', ok: outliers <= rows.length * 0.05, detail: `${outliers} delays beyond ±2 h (excluded)` },
     { name: 'unique_trip_ids', ok: dupes === 0, detail: `${dupes} repeated (trip id, service date) pairs; ${unkeyed} added trips without an id` },
-    { name: 'join_to_vehicles', ok: onRoad.size > 0 && matched.length >= onRoad.size * 0.5, detail: `${matched.length} of ${onRoad.size} Dublin buses matched to a trip update` },
+    {
+      name: 'join_to_vehicles',
+      // With no Dublin buses on the road (a quiet night) there is nothing to join, which is not a failure.
+      ok: onRoad.size === 0 ? !!snapRow : matched.length >= onRoad.size * 0.5,
+      detail: onRoad.size === 0 ? 'no Dublin buses on the road to match' : `${matched.length} of ${onRoad.size} Dublin buses matched to a trip update`,
+    },
   ]
 
   const net = stats(matched.map((m) => m.delay))
@@ -203,7 +223,8 @@ async function runTripUpdates(env: Env, run: RunRecord, nowMs: number) {
   const routeStats: RouteStat[] = [...byRoute.entries()]
     .map(([route, d]) => {
       const s = stats(d)
-      return { route, trips: s.n, median_s: s.median, p90_s: s.p90, on_time_pct: s.onTimePct }
+      // Every route here has at least one matched bus, so its percentage is always measured.
+      return { route, trips: s.n, median_s: s.median, p90_s: s.p90, on_time_pct: s.onTimePct ?? 0 }
     })
     .sort((a, b) => b.trips - a.trips || a.route.localeCompare(b.route, 'en', { numeric: true }))
   const tripDelay: Record<string, number> = {}
