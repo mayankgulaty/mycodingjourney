@@ -37,7 +37,7 @@ const STEPS = [
   },
 ]
 
-const PLATFORMS = ['iPhone', 'iPad', 'Apple Watch', 'CarPlay', 'Apple TV', 'Mac (coming)']
+const PLATFORMS = ['iPhone', 'iPad', 'Apple Watch', 'CarPlay', 'Apple TV', 'Mac', 'Apple Vision Pro']
 
 export function Faders({ os }: AppProps) {
   const [step, setStep] = useState(-1)

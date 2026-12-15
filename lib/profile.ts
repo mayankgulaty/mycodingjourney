@@ -67,7 +67,7 @@ export const SHIPPED: ShippedApp[] = [
     id: 'faders',
     name: 'Faders',
     kind: 'Live radio app · App Store',
-    tagline: '50,000+ live radio stations on iPhone, iPad, Apple Watch, CarPlay and Apple TV, with a native Mac app on the way.',
+    tagline: '50,000+ live radio stations on iPhone, iPad, Mac, Apple Watch, CarPlay, Apple TV and Apple Vision Pro.',
     points: [
       'Designed, built and shipped solo: one codebase for every Apple platform it runs on.',
       'Finds the song on air from the stream itself, from station data feeds, or by recognising the audio, then adds artwork and synced lyrics.',
@@ -83,6 +83,22 @@ export const SHIPPED: ShippedApp[] = [
     shots: [
       { src: '/work/faders-listen.webp', alt: 'Faders Listen screen with moods and saved stations' },
       { src: '/work/faders-player.webp', alt: 'Faders player showing the song on air with artwork' },
+    ],
+  },
+  {
+    id: 'labnest',
+    name: 'Labnest',
+    kind: 'iPhone, iPad and Apple Watch app · App Store',
+    tagline: 'A dashboard for people who run their own home server: see what needs attention and control it from your phone.',
+    points: [
+      'Connects to 60 kinds of self-hosted service, talking straight to each one, with no Labnest server or account.',
+      'Widgets, Live Activities, an Apple Watch app and sharing with people at home. One optional purchase unlocks Labnest Pro.',
+      'Labnest downloads nothing itself: it only manages services you run, and is not affiliated with them.',
+    ],
+    stack: ['Swift', 'SwiftUI', 'WidgetKit', 'watchOS', 'CloudKit', 'StoreKit 2'],
+    links: [
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6818868825' },
+      { label: 'labnest.ie', href: 'https://labnest.ie' },
     ],
   },
   {

@@ -13,7 +13,7 @@ export interface ProjectInfo {
 }
 
 // Only real projects, from the same facts the main site uses (lib/profile.ts).
-const ICONS: Record<string, string> = { faders: '📻', quarry: '⛏️' }
+const ICONS: Record<string, string> = { faders: '📻', quarry: '⛏️', labnest: '🏠' }
 
 export const PROJECTS: ProjectInfo[] = [
   {

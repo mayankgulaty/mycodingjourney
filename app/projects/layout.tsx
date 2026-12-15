@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'Work',
-  description: 'Apps Mayank Gulaty has shipped (Faders and Quarry) and engineering case studies, including a live Dublin bus data pipeline.',
+  description: 'Apps Mayank Gulaty has shipped (Faders, Labnest and Quarry) and engineering case studies, including a live Dublin bus data pipeline.',
   path: '/projects',
 })
 

@@ -12,7 +12,8 @@ const EVIDENCE: Record<RoleKey, { title: string; text: string; href: string; ext
     { title: 'Quarry', text: 'An iPhone app I built for practising data interview questions (SQL and Python).', href: 'https://apps.apple.com/us/app/quarry-sql-data-interview/id6785931623', external: true },
   ],
   software: [
-    { title: 'Faders', text: 'A live radio app on iPhone, iPad, Apple Watch, CarPlay and Apple TV. Designed, built and shipped solo.', href: 'https://apps.apple.com/app/id6825091695', external: true },
+    { title: 'Faders', text: 'A live radio app on iPhone, iPad, Mac, Apple Watch, CarPlay, Apple TV and Apple Vision Pro. Designed, built and shipped solo.', href: 'https://apps.apple.com/app/id6825091695', external: true },
+    { title: 'Labnest', text: 'An iPhone, iPad and Apple Watch app for managing your own home server, with no server or account of its own.', href: 'https://labnest.ie', external: true },
     { title: 'This site', text: 'Designed and built by me: the pages, the blog and its editor, and the interactive playground.', href: '/projects/case-studies/portfolio-website' },
     { title: 'Live Dublin bus data on this site', text: 'A small back-end service that runs every minute and feeds the live map on my homepage.', href: '/projects/case-studies/live-transit-pipeline' },
   ],
