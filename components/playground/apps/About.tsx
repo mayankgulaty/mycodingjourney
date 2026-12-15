@@ -42,7 +42,7 @@ export function About({ os }: AppProps) {
         </button>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>{siteConfig.author.name}</h1>
-          <div className="pg-muted">Senior Data Engineer · Full-stack developer</div>
+          <div className="pg-muted">Data &amp; software engineer · AVP, Data Engineer at Citi</div>
           <div className="pg-muted pg-mono" style={{ fontSize: 12 }}>{siteConfig.author.location}</div>
         </div>
       </div>
@@ -58,10 +58,10 @@ export function About({ os }: AppProps) {
         <a className="pg-btn pg-ghost" href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a className="pg-btn pg-ghost" href={siteConfig.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <Link className="pg-btn pg-ghost" href="/contact">Contact</Link>
-        <Link className="pg-btn pg-ghost" href="/hire">Work with me</Link>
+        <button type="button" className="pg-btn pg-ghost" onClick={() => os.open('hire')}>Hire station →</button>
       </div>
       <div className="pg-muted" style={{ fontSize: 12 }}>
-        This desktop is a playground. The proper site is at <Link className="pg-link" href="/">mycodingjourney.com</Link>. Psst: there are Easter eggs. Try clicking the logo.
+        This map is a playground. The proper site is at <Link className="pg-link" href="/">mycodingjourney.com</Link>. Psst: there are Easter eggs. Try clicking the logo.
       </div>
     </div>
   )

@@ -65,3 +65,7 @@ dist-worker/
 # Generated from wrangler.jsonc. References .open-next/worker, so regenerate after a build.
 cloudflare-env.d.ts
 worker-configuration.d.ts
+
+# Python tooling
+.venv/
+__pycache__/

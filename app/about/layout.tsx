@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: 'About',
-  description: 'Background, experience and skills of Mayank Gulaty, a data engineer and full-stack developer.',
+  description: 'Mayank Gulaty: data and software engineer in Dublin. AVP, Data Engineer at Citi since 2017, and maker of Faders and Quarry.',
   path: '/about',
 })
 

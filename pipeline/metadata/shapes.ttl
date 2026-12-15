@@ -1,0 +1,76 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mcj:  <https://www.mycodingjourney.com/meta/> .
+@prefix voc:  <https://www.mycodingjourney.com/meta/vocab/> .
+
+# SHACL shapes for records served by the mcj-transit read API.
+# profile.py turns live API rows into RDF (mcj:Run, mcj:BusPosition, mcj:RouteStat) and validates them here,
+# with vocab.ttl loaded alongside so values can be checked against the controlled vocabularies.
+
+mcj: sh:declare [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+                [ sh:prefix "voc" ; sh:namespace "https://www.mycodingjourney.com/meta/vocab/"^^xsd:anyURI ] .
+
+# A reusable rule: the value must be the notation of a concept in a given scheme.
+mcj:InVocabulary a sh:ConstraintComponent ;
+  sh:parameter [ sh:path mcj:scheme ] ;
+  sh:propertyValidator [
+    a sh:SPARQLSelectValidator ;
+    sh:prefixes mcj: ;
+    sh:message "{?value} is not a value in the {$scheme} vocabulary" ;
+    sh:select """
+      SELECT $this ?value WHERE {
+        $this $PATH ?value .
+        FILTER NOT EXISTS { ?c skos:inScheme $scheme ; skos:notation ?n . FILTER (str(?n) = str(?value)) }
+      }"""
+  ] .
+
+# ---------------------------------------------------------------- pipeline runs
+mcj:RunShape a sh:NodeShape ;
+  sh:targetClass mcj:Run ;
+  sh:property [ sh:path mcj:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; mcj:scheme voc:RunStatus ;
+                sh:name "status" ] ;
+  sh:property [ sh:path mcj:job ; sh:minCount 1 ; sh:maxCount 1 ; mcj:scheme voc:JobType ; sh:name "job" ] ;
+  sh:property [ sh:path mcj:duration_ms ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:name "duration_ms" ] ;
+  sh:property [ sh:path mcj:lag_s ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:name "lag_s" ;
+                sh:message "Feed age is negative: the feed's timestamp is ahead of the pipeline's clock" ] ;
+  sh:property [ sh:path mcj:rows_out ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:name "rows_out" ] .
+
+# A run that loaded data must say how much it kept, and a failed run must say why.
+mcj:RunOutcomeShape a sh:NodeShape ;
+  sh:targetClass mcj:Run ;
+  sh:sparql [
+    sh:prefixes mcj: ;
+    sh:message "A failed run has no error message" ;
+    sh:select """
+      SELECT $this WHERE { $this <https://www.mycodingjourney.com/meta/status> "fail" .
+                           FILTER NOT EXISTS { $this <https://www.mycodingjourney.com/meta/error> ?e } }"""
+  ] .
+
+# ---------------------------------------------------------------- bus positions (/v1/vehicles)
+mcj:BusPositionShape a sh:NodeShape ;
+  sh:targetClass mcj:BusPosition ;
+  sh:property [ sh:path mcj:route ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:pattern "^[A-Z0-9]{1,5}$" ; sh:name "route" ;
+                sh:message "Route name is not a short public route like 46A or E1" ] ;
+  sh:property [ sh:path mcj:lat ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 53.2 ; sh:maxInclusive 53.62 ; sh:name "lat" ] ;
+  sh:property [ sh:path mcj:lon ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive -6.65 ; sh:maxInclusive -5.95 ; sh:name "lon" ] ;
+  sh:property [ sh:path mcj:bearing ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 360 ; sh:name "bearing" ] ;
+  sh:property [ sh:path mcj:delay_s ; sh:datatype xsd:integer ; sh:minInclusive -7200 ; sh:maxInclusive 7200 ; sh:name "delay_s" ] .
+
+# ---------------------------------------------------------------- route stats (/v1/routes)
+mcj:RouteStatShape a sh:NodeShape ;
+  sh:targetClass mcj:RouteStat ;
+  sh:property [ sh:path mcj:route ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "^[A-Z0-9]{1,5}$" ; sh:name "route" ] ;
+  sh:property [ sh:path mcj:trips ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:name "trips" ] ;
+  sh:property [ sh:path mcj:on_time_pct ; sh:minCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:name "on_time_pct" ] ;
+  sh:property [ sh:path mcj:median_s ; sh:datatype xsd:integer ; sh:minInclusive -7200 ; sh:maxInclusive 7200 ; sh:name "median_s" ] ;
+  sh:property [ sh:path mcj:p90_s ; sh:datatype xsd:integer ; sh:minInclusive -7200 ; sh:maxInclusive 7200 ; sh:name "p90_s" ] ;
+  # The 90th percentile can never be below the median.
+  sh:sparql [
+    sh:prefixes mcj: ;
+    sh:message "p90 delay is below the median" ;
+    sh:select """
+      SELECT $this WHERE { $this <https://www.mycodingjourney.com/meta/median_s> ?m ; <https://www.mycodingjourney.com/meta/p90_s> ?p .
+                           FILTER (?p < ?m) }"""
+  ] .

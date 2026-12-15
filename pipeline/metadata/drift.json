@@ -1,0 +1,411 @@
+{
+ "tables": [
+  {
+   "table": "runs",
+   "compared_with": "schema.sql",
+   "undocumented": [],
+   "missing": [],
+   "repo_vs_live": null
+  },
+  {
+   "table": "fleet",
+   "compared_with": "schema.sql",
+   "undocumented": [],
+   "missing": [],
+   "repo_vs_live": null
+  },
+  {
+   "table": "delays",
+   "compared_with": "schema.sql",
+   "undocumented": [],
+   "missing": [],
+   "repo_vs_live": null
+  },
+  {
+   "table": "route_delays",
+   "compared_with": "schema.sql",
+   "undocumented": [],
+   "missing": [],
+   "repo_vs_live": null
+  }
+ ],
+ "endpoints": [
+  {
+   "endpoint": "/v1/live",
+   "documented": 26,
+   "served": 26,
+   "coverage_pct": 100.0,
+   "undocumented": [],
+   "documented_but_not_served": []
+  },
+  {
+   "endpoint": "/v1/vehicles",
+   "documented": 5,
+   "served": 5,
+   "coverage_pct": 100.0,
+   "undocumented": [],
+   "documented_but_not_served": []
+  },
+  {
+   "endpoint": "/v1/routes",
+   "documented": 5,
+   "served": 5,
+   "coverage_pct": 100.0,
+   "undocumented": [],
+   "documented_but_not_served": []
+  },
+  {
+   "endpoint": "/v1/runs",
+   "documented": 12,
+   "served": 12,
+   "coverage_pct": 100.0,
+   "undocumented": [],
+   "documented_but_not_served": []
+  },
+  {
+   "endpoint": "/v1/series",
+   "documented": 10,
+   "served": 10,
+   "coverage_pct": 100.0,
+   "undocumented": [],
+   "documented_but_not_served": []
+  }
+ ],
+ "exports": [
+  {
+   "export": "fleet.csv",
+   "undocumented": [],
+   "missing": []
+  },
+  {
+   "export": "delays.csv",
+   "undocumented": [],
+   "missing": []
+  },
+  {
+   "export": "route_delays.csv",
+   "undocumented": [],
+   "missing": []
+  },
+  {
+   "export": "runs.csv",
+   "undocumented": [],
+   "missing": [
+    "checks"
+   ]
+  }
+ ],
+ "impact": [
+  {
+   "field": "runs.id",
+   "api_fields": [
+    "api_live:last_run.id",
+    "api_runs:id"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.job",
+   "api_fields": [
+    "api_live:last_run.job",
+    "api_runs:job"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.started_at",
+   "api_fields": [
+    "api_live:last_run.started_at",
+    "api_live:now",
+    "api_runs:started_at"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.duration_ms",
+   "api_fields": [
+    "api_live:last_run.duration_ms",
+    "api_runs:duration_ms"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.status",
+   "api_fields": [
+    "api_live:last_run.status",
+    "api_runs:status"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.rows_in",
+   "api_fields": [
+    "api_runs:rows_in"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.rows_out",
+   "api_fields": [
+    "api_runs:rows_out"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.feed_ts",
+   "api_fields": [
+    "api_runs:feed_ts"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.lag_s",
+   "api_fields": [
+    "api_runs:lag_s"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.bytes",
+   "api_fields": [
+    "api_runs:bytes"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.checks",
+   "api_fields": [
+    "api_runs:checks"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "runs.error",
+   "api_fields": [
+    "api_live:last_run.error",
+    "api_runs:error"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "fleet.ts",
+   "api_fields": [
+    "api_live:fleet.ts",
+    "api_series:fleet.ts"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "fleet.vehicles",
+   "api_fields": [
+    "api_live:fleet.vehicles",
+    "api_series:fleet.vehicles"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "fleet.routes",
+   "api_fields": [
+    "api_live:fleet.routes",
+    "api_series:fleet.routes"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "fleet.national",
+   "api_fields": [
+    "api_live:fleet.national"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.ts",
+   "api_fields": [
+    "api_live:delays.ts",
+    "api_series:delays.ts"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.trips",
+   "api_fields": [
+    "api_live:delays.trips",
+    "api_series:delays.trips"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.median_s",
+   "api_fields": [
+    "api_live:delays.median_s",
+    "api_series:delays.median_s"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.p90_s",
+   "api_fields": [
+    "api_live:delays.p90_s",
+    "api_series:delays.p90_s"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.on_time_pct",
+   "api_fields": [
+    "api_live:delays.on_time_pct",
+    "api_series:delays.on_time_pct"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.late5_pct",
+   "api_fields": [
+    "api_live:delays.late5_pct",
+    "api_series:delays.late5_pct"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.early_pct",
+   "api_fields": [
+    "api_live:delays.early_pct"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "delays.cancelled",
+   "api_fields": [
+    "api_live:delays.cancelled",
+    "api_series:delays.cancelled"
+   ],
+   "pages": [
+    "Homepage live map",
+    "Live pipeline case study",
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "route_delays.ts",
+   "api_fields": [],
+   "pages": []
+  },
+  {
+   "field": "route_delays.route",
+   "api_fields": [
+    "api_export_route_delays:route"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "route_delays.trips",
+   "api_fields": [],
+   "pages": []
+  },
+  {
+   "field": "route_delays.median_s",
+   "api_fields": [
+    "api_export_route_delays:median_s"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  },
+  {
+   "field": "route_delays.p90_s",
+   "api_fields": [],
+   "pages": []
+  },
+  {
+   "field": "route_delays.on_time_pct",
+   "api_fields": [
+    "api_export_route_delays:on_time_pct"
+   ],
+   "pages": [
+    "Playground: ops console, SQL lab, terminal"
+   ]
+  }
+ ]
+}

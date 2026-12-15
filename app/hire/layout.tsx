@@ -1,8 +1,8 @@
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'Hire Me',
-  description: 'Open to data engineering and full-stack roles. What I bring, what I am looking for, and how to reach me.',
+  title: 'Hire me',
+  description: 'Mayank Gulaty is open to senior data engineering and software engineering roles in Dublin or remote. CV, experience, skills and evidence on one page.',
   path: '/hire',
 })
 

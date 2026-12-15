@@ -41,6 +41,15 @@ export function Terminal({ os, params }: AppProps) {
     } else {
       setEntries((e) => [...e, ...first, ...res.lines])
     }
+    if (res.later) {
+      setBusy(true)
+      res.later().then((lines) => {
+        setEntries((e) => [...e, ...lines])
+        setBusy(false)
+        scrollDown()
+        window.setTimeout(() => inputRef.current?.focus(), 20)
+      })
+    }
     if (res.exit) timers.current.push(window.setTimeout(() => os.close('terminal'), 300))
     scrollDown()
   }, [os])

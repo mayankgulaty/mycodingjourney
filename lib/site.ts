@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "mycodingjourney",
-  title: "Mayank Gulaty | Data Engineer & Full-Stack Developer",
-  description: "Data engineer and full-stack developer. Data pipelines, Apache Spark, Python, AWS and modern web. Blog, projects and a hackable desktop-OS playground.",
+  title: "Mayank Gulaty | Data & Software Engineer in Dublin",
+  description: "Mayank Gulaty, data and software engineer in Dublin. Data platforms at Citi, a live Dublin bus pipeline on this site, and apps on the App Store.",
   url: "https://www.mycodingjourney.com",
   ogImage: "https://www.mycodingjourney.com/og-image.png",
   links: {
@@ -12,10 +12,10 @@ export const siteConfig = {
   author: {
     name: "Mayank Gulaty",
     email: "mayankgulaty@gmail.com",
-    bio: "Senior Data Engineer with experience at Citi and Nagarro, building data pipelines and cloud-native architectures. I combine data engineering with full-stack development to build end-to-end solutions.",
+    bio: "Data and software engineer in Dublin. AVP, Data Engineer at Citi, where I have worked since 2017, and I ship my own apps on the side.",
     avatar: "/avatar.jpg",
-    location: "Open to Remote & Relocation",
-    availability: "Open to opportunities",
+    location: "Dublin, Ireland",
+    availability: "Open to new roles",
     resume: "/resume.pdf",
   },
 } as const

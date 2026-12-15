@@ -9,7 +9,7 @@ export const revalidate = 300
 
 export const metadata = pageMetadata({
   title: 'Playground',
-  description: 'A hackable desktop in your browser: terminal, SQL on real Dublin bus data, a pipeline puzzle game, themes and a few Easter eggs.',
+  description: 'A transit map of things I built: a live data pipeline ops console, DuckDB SQL on live Dublin bus data, On-Call (a 3 a.m. debugging game), a terminal and more.',
   path: '/playground',
 })
 

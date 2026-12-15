@@ -37,6 +37,7 @@
   ],
   "exclude": [
     "node_modules",
+    "pipeline",
     "cloudflare-env.d.ts",
     "worker-configuration.d.ts"
   ]

@@ -1,0 +1,329 @@
+# Field registry for the mcj-transit pipeline.
+#
+# One place that says what every field means, where it comes from, what values it may take,
+# which checks guard it and who reads it. build_graph.py turns this into an RDF knowledge graph
+# (DCAT + PROV + SKOS), profile.py measures the live data against it, drift.py compares it with
+# the live database and API.
+#
+# Conventions
+#   type:        string | integer | decimal | boolean | timestamp_s | timestamp_ms | json
+#   unit:        seconds, minutes, percent, degrees, bytes, count (omit when it has none)
+#   vocabulary:  a SKOS concept scheme in vocab.ttl; values must be one of its notations
+#   source:      the GTFS-Realtime field it comes from (message.field), for fields read from the feed
+#   derived:     how it is computed, in plain words, for fields the pipeline calculates
+#   scope:       which buses a figure describes; mixing scopes in one table is a known trap
+
+base: https://www.mycodingjourney.com/meta/
+owner: Mayank Gulaty
+steward_contact: https://www.mycodingjourney.com/contact
+
+sources:
+  - id: tfi_vehicle_positions
+    title: TFI GTFS-Realtime vehicle positions
+    publisher: National Transport Authority (Transport for Ireland)
+    url: https://api.nationaltransport.ie/gtfsr/v2/Vehicles
+    format: GTFS-Realtime protobuf
+    refresh: about every 30 seconds; read every 2 minutes (even minutes)
+    spec: https://gtfs.org/realtime/reference/
+  - id: tfi_trip_updates
+    title: TFI GTFS-Realtime trip updates
+    publisher: National Transport Authority (Transport for Ireland)
+    url: https://api.nationaltransport.ie/gtfsr/v2/TripUpdates
+    format: GTFS-Realtime protobuf
+    refresh: about every 30 seconds; read every 2 minutes (odd minutes)
+    spec: https://gtfs.org/realtime/reference/
+
+datasets:
+  # ------------------------------------------------------------------ tables (Cloudflare D1)
+  - id: runs
+    kind: table
+    title: Pipeline runs
+    description: One row per pipeline run, with its outcome and the data-quality checks it ran.
+    grain: one row per run
+    key: [id]
+    retention: 14 days
+    derived_from: [tfi_vehicle_positions, tfi_trip_updates]
+    fields:
+      - { name: id, type: integer, nullable: false, definition: Sequential run number. }
+      - { name: job, type: string, nullable: false, vocabulary: JobType, definition: Which job the run was. }
+      - { name: started_at, type: timestamp_ms, unit: milliseconds, nullable: false, definition: When the run started (Unix time in milliseconds). }
+      - { name: duration_ms, type: integer, unit: milliseconds, nullable: false, min: 0, definition: How long the run took end to end. }
+      - { name: status, type: string, nullable: false, vocabulary: RunStatus, definition: The run's outcome. }
+      - { name: rows_in, type: integer, unit: count, nullable: true, min: 0, definition: Rows decoded from the feed before any filtering. }
+      - { name: rows_out, type: integer, unit: count, nullable: true, min: 0, definition: Rows kept after filtering (Dublin buses on the road, or trips matched to them). }
+      - { name: feed_ts, type: timestamp_s, unit: seconds, nullable: true, source: FeedHeader.timestamp, definition: When the feed says its data was produced. }
+      - name: lag_s
+        type: integer
+        unit: seconds
+        nullable: true
+        min: 0
+        definition: How old the feed was when the pipeline read it.
+        derived: run start time minus feed_ts
+        checks: [feed_fresh]
+      - { name: bytes, type: integer, unit: bytes, nullable: true, min: 0, definition: Size of the protobuf payload downloaded. }
+      - { name: checks, type: json, nullable: true, definition: 'The data-quality checks run, as a JSON list of {name, ok, detail}.' }
+      - { name: error, type: string, nullable: true, definition: The error message when a run failed; empty otherwise. }
+
+  - id: fleet
+    kind: table
+    title: Fleet size over time
+    description: How many buses were reporting, written by every vehicles run.
+    grain: one row per feed snapshot
+    key: [ts]
+    retention: 90 days
+    derived_from: [tfi_vehicle_positions]
+    fields:
+      - { name: ts, type: timestamp_s, unit: seconds, nullable: false, source: FeedHeader.timestamp, definition: Feed time of the snapshot. Also the key, so a retried run can't double-count. }
+      - name: vehicles
+        type: integer
+        unit: count
+        nullable: false
+        min: 0
+        scope: dublin_on_road
+        definition: Buses reporting inside Greater Dublin, with a valid, recent position and a trip attached.
+        derived: count of vehicle positions inside the Dublin bounding box, under 10 minutes old, with a trip id
+        checks: [coordinates_valid, positions_recent, trip_attached]
+      - { name: routes, type: integer, unit: count, nullable: false, min: 0, scope: dublin_on_road, definition: Distinct routes among those buses. }
+      - { name: national, type: integer, unit: count, nullable: false, min: 0, scope: national, definition: Every vehicle in the national feed, before any filtering., checks: [row_count_in_range] }
+
+  - id: delays
+    kind: table
+    title: Network delay over time
+    description: Delay statistics for Dublin buses on the road, written by every trip-updates run.
+    grain: one row per feed snapshot
+    key: [ts]
+    retention: 90 days
+    derived_from: [tfi_trip_updates, snapshot_vehicles]
+    fields:
+      - { name: ts, type: timestamp_s, unit: seconds, nullable: false, source: FeedHeader.timestamp, definition: Feed time of the snapshot. }
+      - { name: trips, type: integer, unit: count, nullable: false, min: 0, scope: dublin_on_road, definition: Buses on Dublin roads matched to a trip update with a delay., checks: [join_to_vehicles] }
+      - name: median_s
+        type: integer
+        unit: seconds
+        nullable: true
+        min: -7200
+        max: 7200
+        scope: dublin_on_road
+        source: TripUpdate.delay
+        definition: The typical bus's delay. Positive is late, negative is early.
+        derived: median of TripUpdate.delay over matched trips, excluding cancelled trips and delays beyond 2 hours
+        checks: [delay_outliers]
+      - { name: p90_s, type: integer, unit: seconds, nullable: true, min: -7200, max: 7200, scope: dublin_on_road, source: TripUpdate.delay, definition: 'The delay that 1 bus in 10 matches or exceeds (90th percentile).' }
+      - { name: on_time_pct, type: decimal, unit: percent, nullable: true, min: 0, max: 100, scope: dublin_on_road, vocabulary_concept: DelayClass/on_time, definition: 'Share of buses between 1 minute early and 5 minutes late. Empty when no buses were measured (from 14 Dec 2026; earlier rows store 0).' }
+      - { name: late5_pct, type: decimal, unit: percent, nullable: true, min: 0, max: 100, scope: dublin_on_road, definition: Share of buses more than 5 minutes late. }
+      - { name: early_pct, type: decimal, unit: percent, nullable: true, min: 0, max: 100, scope: dublin_on_road, vocabulary_concept: DelayClass/early, definition: Share of buses more than 1 minute early. }
+      - name: cancelled
+        type: integer
+        unit: count
+        nullable: false
+        min: 0
+        scope: national
+        source: TripDescriptor.schedule_relationship
+        vocabulary_concept: ScheduleRelationship/CANCELED
+        definition: Trip updates marked CANCELED, across the whole country.
+        note: Different scope from every other column in this table, which describes Dublin buses on the road. Don't divide it by trips.
+
+  - id: route_delays
+    kind: table
+    title: Delay by route
+    description: Per-route delay, one bucket every 15 minutes.
+    grain: one row per route per 15 minutes
+    key: [ts, route]
+    retention: 30 days
+    derived_from: [tfi_trip_updates, snapshot_vehicles]
+    fields:
+      - { name: ts, type: timestamp_s, unit: seconds, nullable: false, definition: Start of the 15-minute bucket. }
+      - { name: route, type: string, nullable: false, pattern: '^[A-Z0-9]{1,5}$', source: TripDescriptor.route_id, definition: 'The public route name, like 46A or E1.', derived: 'route_id with its "#…" suffix removed, split on "_" or " ", second part kept', checks: [route_id_format] }
+      - { name: trips, type: integer, unit: count, nullable: false, min: 1, definition: Buses on the route matched to a trip update. }
+      - { name: median_s, type: integer, unit: seconds, nullable: true, min: -7200, max: 7200, source: TripUpdate.delay, definition: The route's typical delay. }
+      - { name: p90_s, type: integer, unit: seconds, nullable: true, min: -7200, max: 7200, source: TripUpdate.delay, definition: The route's 90th-percentile delay. }
+      - { name: on_time_pct, type: decimal, unit: percent, nullable: false, min: 0, max: 100, definition: 'Share of the route''s buses between 1 minute early and 5 minutes late.' }
+
+  # ------------------------------------------------------------------ snapshots (latest state only)
+  - id: snapshot_vehicles
+    kind: snapshot
+    title: Latest bus positions
+    description: The latest position of every Dublin bus on the road. Overwritten every vehicles run; never kept as history.
+    grain: one record per bus
+    retention: latest only
+    derived_from: [tfi_vehicle_positions]
+    fields:
+      - { name: route, type: string, nullable: false, pattern: '^[A-Z0-9]{1,5}$', source: TripDescriptor.route_id, definition: Public route name (normalised)., checks: [route_id_format] }
+      - { name: lat, type: decimal, unit: degrees, nullable: false, min: 53.2, max: 53.62, source: Position.latitude, definition: 'Latitude, rounded to 5 decimal places (about 1 m).', checks: [coordinates_valid] }
+      - { name: lon, type: decimal, unit: degrees, nullable: false, min: -6.65, max: -5.95, source: Position.longitude, definition: 'Longitude, rounded to 5 decimal places.', checks: [coordinates_valid] }
+      - { name: bearing, type: integer, unit: degrees, nullable: true, min: 0, max: 360, source: Position.bearing, definition: 'Direction of travel, clockwise from north.' }
+      - { name: trip_id, type: string, nullable: false, source: TripDescriptor.trip_id, definition: The scheduled trip the bus is running. Used to join to trip updates., checks: [trip_attached] }
+
+  - id: snapshot_routes
+    kind: snapshot
+    title: Latest delay by route
+    description: The route table from the latest trip-updates run.
+    grain: one record per route
+    retention: latest only
+    derived_from: [tfi_trip_updates, snapshot_vehicles]
+    fields:
+      - { name: route, type: string, nullable: false, pattern: '^[A-Z0-9]{1,5}$', definition: Public route name. }
+      - { name: trips, type: integer, unit: count, nullable: false, min: 1, definition: Buses on the route with a delay. }
+      - { name: median_s, type: integer, unit: seconds, nullable: true, min: -7200, max: 7200, definition: Typical delay. }
+      - { name: p90_s, type: integer, unit: seconds, nullable: true, min: -7200, max: 7200, definition: 90th-percentile delay. }
+      - { name: on_time_pct, type: decimal, unit: percent, nullable: false, min: 0, max: 100, definition: Share on time. }
+
+  - id: snapshot_trip_delay
+    kind: snapshot
+    title: Latest delay by trip
+    description: The current delay of every matched trip, used to colour buses on the map.
+    grain: one record per trip
+    retention: latest only
+    derived_from: [tfi_trip_updates, snapshot_vehicles]
+    fields:
+      - { name: trip_id, type: string, nullable: false, source: TripDescriptor.trip_id, definition: The trip. }
+      - { name: delay_s, type: integer, unit: seconds, nullable: false, min: -7200, max: 7200, source: TripUpdate.delay, definition: The trip's current delay. }
+
+  - id: snapshot_health
+    kind: snapshot
+    title: Pipeline health
+    description: Health numbers recomputed every 10 minutes from the runs table, so the site reads a handful of values instead of a day of history.
+    grain: one record, latest only
+    retention: latest only
+    derived_from: [runs]
+    fields:
+      - { name: ts, type: timestamp_s, unit: seconds, nullable: false, definition: When the health numbers were computed. }
+      - { name: runs_24h, type: integer, unit: count, nullable: false, min: 0, definition: Runs started in the last 24 hours, of every status. }
+      - { name: by_status_24h, type: json, nullable: false, vocabulary: RunStatus, definition: 'Runs in the last 24 hours, counted by status: an object keyed by RunStatus notation.' }
+      - name: success_pct_24h
+        type: decimal
+        unit: percent
+        nullable: false
+        min: 0
+        max: 100
+        definition: Share of the last 24 hours' runs that loaded data.
+        derived: (ok + warn) / all runs, so throttled and failed runs both count against it
+        note: '"Success" means data was loaded, even if a check warned. Throttled runs lower it, though they are a planned outcome of the source''s rate limit.'
+      - name: first_run_at
+        type: timestamp_ms
+        unit: milliseconds
+        nullable: true
+        definition: Start of the oldest run still in the runs table.
+        derived: MIN(runs.started_at)
+        note: Not the first run ever. runs keeps 14 days, so from 17 Dec 2026 this is the oldest retained run.
+      - name: total_runs
+        type: integer
+        unit: count
+        nullable: false
+        min: 0
+        definition: Runs still in the runs table.
+        derived: COUNT(*) over runs
+        note: Not a lifetime total. runs keeps 14 days, so this stops growing at about 20,000.
+      - { name: jobs, type: json, nullable: false, definition: 'Average and longest run time per job over 24 hours, excluding throttled runs: a list of {job, avg_ms, max_ms}.' }
+
+# ------------------------------------------------------------------ read API (same Worker)
+endpoints:
+  - id: api_live
+    path: /v1/live
+    title: Live summary
+    fields:
+      - { name: fleet.vehicles, from: fleet.vehicles }
+      - { name: fleet.routes, from: fleet.routes }
+      - { name: fleet.national, from: fleet.national }
+      - { name: delays.median_s, from: delays.median_s }
+      - { name: delays.p90_s, from: delays.p90_s }
+      - { name: delays.on_time_pct, from: delays.on_time_pct }
+      - { name: delays.cancelled, from: delays.cancelled }
+      - { name: fleet.ts, from: fleet.ts }
+      - { name: delays.ts, from: delays.ts }
+      - { name: delays.trips, from: delays.trips }
+      - { name: delays.late5_pct, from: delays.late5_pct }
+      - { name: delays.early_pct, from: delays.early_pct }
+      - { name: last_run.id, from: runs.id }
+      - { name: last_run.job, from: runs.job }
+      - { name: last_run.started_at, from: runs.started_at }
+      - { name: last_run.duration_ms, from: runs.duration_ms }
+      - { name: last_run.status, from: runs.status }
+      - { name: last_run.error, from: runs.error }
+      - { name: health.ts, from: snapshot_health.ts }
+      - { name: health.runs_24h, from: snapshot_health.runs_24h }
+      - { name: health.by_status_24h, from: snapshot_health.by_status_24h }
+      - { name: health.success_pct_24h, from: snapshot_health.success_pct_24h }
+      - { name: health.first_run_at, from: snapshot_health.first_run_at }
+      - { name: health.total_runs, from: snapshot_health.total_runs }
+      - { name: health.jobs, from: snapshot_health.jobs }
+      - { name: now, from: runs.started_at, note: "The API's own clock (Unix seconds) when it answered, so clients can work out how old each figure is." }
+    consumers: [page_home, page_case_study, page_playground]
+  - id: api_vehicles
+    path: /v1/vehicles
+    title: Bus positions with delay
+    fields:
+      - { name: route, from: snapshot_vehicles.route }
+      - { name: lat, from: snapshot_vehicles.lat }
+      - { name: lon, from: snapshot_vehicles.lon }
+      - { name: bearing, from: snapshot_vehicles.bearing }
+      - { name: delay_s, from: snapshot_trip_delay.delay_s, note: 'Joined on trip_id; empty when the trip has no delay yet. Positions and delays can be up to 2 minutes apart, because the two feeds are read on alternate minutes.' }
+    consumers: [page_home, page_playground]
+  - id: api_routes
+    path: /v1/routes
+    title: Delay by route
+    fields:
+      - { name: route, from: snapshot_routes.route }
+      - { name: trips, from: snapshot_routes.trips }
+      - { name: median_s, from: snapshot_routes.median_s }
+      - { name: p90_s, from: snapshot_routes.p90_s }
+      - { name: on_time_pct, from: snapshot_routes.on_time_pct }
+    consumers: [page_home, page_playground]
+  - id: api_runs
+    path: /v1/runs
+    title: Run history
+    fields:
+      - { name: job, from: runs.job }
+      - { name: status, from: runs.status }
+      - { name: lag_s, from: runs.lag_s }
+      - { name: duration_ms, from: runs.duration_ms }
+      - { name: checks, from: runs.checks }
+      - { name: id, from: runs.id }
+      - { name: started_at, from: runs.started_at }
+      - { name: rows_in, from: runs.rows_in }
+      - { name: rows_out, from: runs.rows_out }
+      - { name: feed_ts, from: runs.feed_ts }
+      - { name: bytes, from: runs.bytes }
+      - { name: error, from: runs.error }
+    consumers: [page_playground]
+  - id: api_series
+    path: /v1/series
+    title: Time series
+    fields:
+      - { name: fleet.vehicles, from: fleet.vehicles }
+      - { name: delays.median_s, from: delays.median_s }
+      - { name: delays.on_time_pct, from: delays.on_time_pct }
+      - { name: fleet.ts, from: fleet.ts }
+      - { name: fleet.routes, from: fleet.routes }
+      - { name: delays.ts, from: delays.ts }
+      - { name: delays.trips, from: delays.trips }
+      - { name: delays.p90_s, from: delays.p90_s }
+      - { name: delays.late5_pct, from: delays.late5_pct }
+      - { name: delays.cancelled, from: delays.cancelled }
+    consumers: [page_case_study, page_playground]
+  - id: api_export_route_delays
+    path: /v1/export/route_delays.csv
+    title: Route delay export (CSV)
+    fields:
+      - { name: route, from: route_delays.route }
+      - { name: median_s, from: route_delays.median_s }
+      - { name: on_time_pct, from: route_delays.on_time_pct }
+    consumers: [page_playground]
+
+consumers:
+  - { id: page_home, title: 'Homepage live map', url: 'https://www.mycodingjourney.com/' }
+  - { id: page_case_study, title: 'Live pipeline case study', url: 'https://www.mycodingjourney.com/projects/case-studies/live-transit-pipeline' }
+  - { id: page_playground, title: 'Playground: ops console, SQL lab, terminal', url: 'https://www.mycodingjourney.com/playground' }
+
+# The pipeline's own data-quality checks, named so fields can point at them.
+checks:
+  - { id: feed_fresh, job: both, rule: 'feed is under 180 s old' }
+  - { id: row_count_in_range, job: both, rule: 'rows between a lower bound for the Dublin hour (expected_volume.json, learned from history) and a fixed ceiling (4,000 vehicles, 12,000 trip updates)' }
+  - { id: coordinates_valid, job: vehicles, rule: 'at most 2% of positions outside Ireland or missing' }
+  - { id: unique_vehicle_ids, job: vehicles, rule: 'no duplicate vehicle ids' }
+  - { id: trip_attached, job: vehicles, rule: 'at least 70% of vehicles carry a trip' }
+  - { id: route_id_format, job: vehicles, rule: 'at most 5% of route ids in an unexpected shape (normalised either way)' }
+  - { id: positions_recent, job: vehicles, rule: 'at most 25% of positions older than 10 minutes' }
+  - { id: delay_outliers, job: trip_updates, rule: 'at most 5% of delays beyond ±2 hours (excluded)' }
+  - { id: unique_trip_ids, job: trip_updates, rule: 'no repeated (trip id, service date); ADDED trips without an id counted separately' }
+  - { id: join_to_vehicles, job: trip_updates, rule: 'at least half of Dublin buses on the road match a trip update (passes when none are on the road)' }

@@ -1,195 +1,90 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Download } from 'lucide-react'
-import { NavLink } from './nav-link'
+import { usePathname } from 'next/navigation'
+import { Menu, X } from 'lucide-react'
 import { ThemeToggle } from './theme-toggle'
-import { Logo } from './logo'
 
-import { siteConfig } from '@/lib/site'
+const NAV = [
+  { href: '/projects', label: 'Work' },
+  { href: '/blog', label: 'Writing' },
+  { href: '/playground', label: 'Playground' },
+  { href: '/about', label: 'About' },
+]
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen)
+  // close the mobile menu on navigation
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setOpen(false)
   }
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false)
-  }
+  const active = (href: string) => pathname === href || pathname.startsWith(href + '/')
 
   return (
-    <motion.header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${mounted && isScrolled
-        ? 'bg-background/90 backdrop-blur-md border-b border-border shadow-xs'
-        : 'bg-transparent'
-        }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-      <div className="container">
-        <div className="flex h-16 items-center justify-between">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center space-x-3"
-          >
+    <header className={`sticky top-0 z-50 border-b transition-colors ${scrolled || open ? 'border-border bg-background/90 backdrop-blur-md' : 'border-transparent bg-background'}`}>
+      <div className="container flex h-16 items-center justify-between gap-6">
+        <Link href="/" className="group flex items-baseline gap-2.5" aria-label="Mayank Gulaty, home">
+          <span className="text-[17px] font-semibold tracking-tight">Mayank Gulaty</span>
+          <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">data &amp; software engineer</span>
+        </Link>
 
-            <Logo size="md" animated />
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+          {NAV.map((n) => (
             <Link
-              href="/"
-              className="text-2xl font-bold text-shimmer"
+              key={n.href}
+              href={n.href}
+              aria-current={active(n.href) ? 'page' : undefined}
+              className={`rounded-md px-3 py-1.5 text-sm transition-colors ${active(n.href) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
-              {siteConfig.name}
+              {n.label}
             </Link>
-          </motion.div>
+          ))}
+          <span className="mx-2 h-4 w-px bg-border" aria-hidden />
+          <ThemeToggle />
+          <Link href="/hire" className="ml-2 inline-flex items-center gap-2 rounded-md bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition hover:opacity-85">
+            Hire me
+          </Link>
+        </nav>
 
-          <nav className="hidden md:flex items-center space-x-8">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/about">About</NavLink>
-            <NavLink href="/projects">Projects</NavLink>
-            <NavLink href="/blog">Blog</NavLink>
-            <NavLink href="/playground">Playground</NavLink>
-            <NavLink href="/hire">Hire Me</NavLink>
-            <NavLink href="/contact">Contact</NavLink>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="/resume.pdf"
-              download
-              className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              Resume
-            </a>
-            <ThemeToggle />
-            <motion.button
-              className="md:hidden text-foreground"
-              whileTap={{ scale: 0.95 }}
-              onClick={toggleMobileMenu}
-              aria-label="Toggle mobile menu"
-            >
-              <motion.svg
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                animate={{ rotate: isMobileMenuOpen ? 90 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                {isMobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </motion.svg>
-            </motion.button>
-          </div>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="rounded-md p-2 text-foreground"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              className="md:hidden glass-morphism border-t border-border"
-            >
-              <div className="container py-4">
-                <nav className="flex flex-col space-y-4">
-                  <Link
-                    href="/"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Home
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    About
-                  </Link>
-                  <Link
-                    href="/projects"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Projects
-                  </Link>
-                  <Link
-                    href="/blog"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Blog
-                  </Link>
-                  <Link
-                    href="/playground"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Playground
-                  </Link>
-                  <Link
-                    href="/hire"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Hire Me
-                  </Link>
-                  <Link
-                    href="/contact"
-                    className="text-foreground/80 hover:text-foreground transition-colors py-2"
-                    onClick={closeMobileMenu}
-                  >
-                    Contact
-                  </Link>
-                  <a
-                    href="/resume.pdf"
-                    download
-                    className="flex items-center gap-2 px-4 py-2 mt-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors w-fit"
-                    onClick={closeMobileMenu}
-                  >
-                    <Download className="w-4 h-4" />
-                    Download Resume
-                  </a>
-                </nav>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
-    </motion.header>
+
+      {open && (
+        <nav id="mobile-nav" className="container border-t border-border pb-6 pt-2 md:hidden" aria-label="Main">
+          {[...NAV, { href: '/contact', label: 'Contact' }].map((n) => (
+            <Link key={n.href} href={n.href} className="block border-b border-border py-3 text-lg" aria-current={active(n.href) ? 'page' : undefined}>
+              {n.label}
+            </Link>
+          ))}
+          <Link href="/hire" className="btn-primary mt-5 w-full">Hire me</Link>
+        </nav>
+      )}
+    </header>
   )
 }

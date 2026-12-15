@@ -1,0 +1,584 @@
+{
+ "generated_at": "2026-12-14T13:59:13+00:00",
+ "window": {
+  "runs": "3 days",
+  "fleet": "14 days",
+  "delays": "14 days",
+  "route_delays": "3 days",
+  "snapshots": "latest"
+ },
+ "profiles": {
+  "runs": {
+   "rows": 4323,
+   "fields": {
+    "id": {
+     "rows": 4323,
+     "null_pct": 0.0,
+     "distinct": 4323,
+     "min": 11432,
+     "max": 15754,
+     "median": 13593
+    },
+    "job": {
+     "rows": 4323,
+     "null_pct": 0.0,
+     "distinct": 3,
+     "vocab_ok_pct": 100.0,
+     "vocab_violations": [],
+     "top_values": [
+      [
+       "trip_updates",
+       2160
+      ],
+      [
+       "vehicles",
+       2160
+      ],
+      [
+       "maintenance",
+       3
+      ]
+     ]
+    },
+    "started_at": {
+     "rows": 4323,
+     "null_pct": 0.0,
+     "distinct": 4320,
+     "min": 1796997349000,
+     "max": 1797256489000,
+     "median": 1797126949000
+    },
+    "duration_ms": {
+     "rows": 4323,
+     "null_pct": 0.0,
+     "distinct": 2051,
+     "min": 17,
+     "max": 121651,
+     "median": 746,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "status": {
+     "rows": 4323,
+     "null_pct": 0.0,
+     "distinct": 3,
+     "vocab_ok_pct": 100.0,
+     "vocab_violations": [],
+     "top_values": [
+      [
+       "ok",
+       3288
+      ],
+      [
+       "warn",
+       1026
+      ],
+      [
+       "fail",
+       9
+      ]
+     ]
+    },
+    "rows_in": {
+     "rows": 4323,
+     "null_pct": 0.21,
+     "distinct": 2113,
+     "min": 0,
+     "max": 4052,
+     "median": 964.5,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "rows_out": {
+     "rows": 4323,
+     "null_pct": 0.21,
+     "distinct": 927,
+     "min": 0,
+     "max": 1100,
+     "median": 463.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "feed_ts": {
+     "rows": 4323,
+     "null_pct": 0.28,
+     "distinct": 4311,
+     "min": 1796997342,
+     "max": 1797256489,
+     "median": 1797127184
+    },
+    "lag_s": {
+     "rows": 4323,
+     "null_pct": 0.28,
+     "distinct": 22,
+     "min": -12,
+     "max": 48,
+     "median": 4,
+     "range_ok_pct": 98.14,
+     "range_violations": 80
+    },
+    "bytes": {
+     "rows": 4323,
+     "null_pct": 0.28,
+     "distinct": 4169,
+     "min": 1341,
+     "max": 1472602,
+     "median": 98039,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "error": {
+     "rows": 4323,
+     "null_pct": 99.79,
+     "distinct": 3,
+     "top_values": [
+      [
+       "Network connection lost.",
+       5
+      ],
+      [
+       "feed returned HTTP 525",
+       3
+      ],
+      [
+       "feed returned HTTP 520",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "fleet": {
+   "rows": 7860,
+   "fields": {
+    "ts": {
+     "rows": 7860,
+     "null_pct": 0.0,
+     "distinct": 7860,
+     "min": 1796311363,
+     "max": 1797256606,
+     "median": 1796784106.5
+    },
+    "vehicles": {
+     "rows": 7860,
+     "null_pct": 0.0,
+     "distinct": 1085,
+     "min": 0,
+     "max": 1123,
+     "median": 560.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "routes": {
+     "rows": 7860,
+     "null_pct": 0.0,
+     "distinct": 172,
+     "min": 0,
+     "max": 174,
+     "median": 115.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "national": {
+     "rows": 7860,
+     "null_pct": 0.0,
+     "distinct": 1529,
+     "min": 19,
+     "max": 1634,
+     "median": 885.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    }
+   }
+  },
+  "delays": {
+   "rows": 7852,
+   "fields": {
+    "ts": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 7852,
+     "min": 1796311305,
+     "max": 1797256667,
+     "median": 1796784042.5
+    },
+    "trips": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 1053,
+     "min": 0,
+     "max": 1077,
+     "median": 542.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "median_s": {
+     "rows": 7852,
+     "null_pct": 0.04,
+     "distinct": 359,
+     "min": 0,
+     "max": 492,
+     "median": 60,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "p90_s": {
+     "rows": 7852,
+     "null_pct": 0.04,
+     "distinct": 1042,
+     "min": 74,
+     "max": 3551,
+     "median": 437,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "on_time_pct": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 557,
+     "min": 0,
+     "max": 100,
+     "median": 73.6,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "late5_pct": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 542,
+     "min": 0,
+     "max": 59.1,
+     "median": 17.6,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "early_pct": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 226,
+     "min": 0,
+     "max": 27.5,
+     "median": 6.9,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "cancelled": {
+     "rows": 7852,
+     "null_pct": 0.0,
+     "distinct": 99,
+     "min": 0,
+     "max": 98,
+     "median": 21.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    }
+   }
+  },
+  "route_delays": {
+   "rows": 24988,
+   "fields": {
+    "ts": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 287,
+     "min": 1796997600,
+     "max": 1797255900,
+     "median": 1797110100.0
+    },
+    "route": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 188,
+     "pattern_ok_pct": 100.0,
+     "pattern_violations": []
+    },
+    "trips": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 38,
+     "min": 1,
+     "max": 39,
+     "median": 4.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "median_s": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 1494,
+     "min": -6549,
+     "max": 6860,
+     "median": 87.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "p90_s": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 2066,
+     "min": -6549,
+     "max": 7192,
+     "median": 259.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "on_time_pct": {
+     "rows": 24988,
+     "null_pct": 0.0,
+     "distinct": 196,
+     "min": 0,
+     "max": 100,
+     "median": 80.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    }
+   }
+  },
+  "snapshot_vehicles": {
+   "rows": 758,
+   "fields": {
+    "route": {
+     "rows": 758,
+     "null_pct": 0.0,
+     "distinct": 121,
+     "pattern_ok_pct": 100.0,
+     "pattern_violations": []
+    },
+    "lat": {
+     "rows": 758,
+     "null_pct": 0.0,
+     "distinct": 729,
+     "min": 53.20139,
+     "max": 53.61334,
+     "median": 53.34628,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "lon": {
+     "rows": 758,
+     "null_pct": 0.0,
+     "distinct": 741,
+     "min": -6.59367,
+     "max": -6.06402,
+     "median": -6.265295,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "bearing": {
+     "rows": 758,
+     "null_pct": 91.69,
+     "distinct": 8,
+     "min": 0,
+     "max": 315,
+     "median": 135,
+     "range_ok_pct": 100.0,
+     "range_violations": 0,
+     "top_values": [
+      [
+       "90",
+       12
+      ],
+      [
+       "0",
+       11
+      ],
+      [
+       "315",
+       11
+      ],
+      [
+       "270",
+       10
+      ],
+      [
+       "45",
+       6
+      ],
+      [
+       "180",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  "snapshot_routes": {
+   "rows": 120,
+   "fields": {
+    "route": {
+     "rows": 120,
+     "null_pct": 0.0,
+     "distinct": 120,
+     "pattern_ok_pct": 100.0,
+     "pattern_violations": []
+    },
+    "trips": {
+     "rows": 120,
+     "null_pct": 0.0,
+     "distinct": 19,
+     "min": 1,
+     "max": 28,
+     "median": 4.0,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "median_s": {
+     "rows": 120,
+     "null_pct": 0.0,
+     "distinct": 76,
+     "min": -54,
+     "max": 1199,
+     "median": 71.5,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "p90_s": {
+     "rows": 120,
+     "null_pct": 0.0,
+     "distinct": 106,
+     "min": -5,
+     "max": 1641,
+     "median": 259.5,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    },
+    "on_time_pct": {
+     "rows": 120,
+     "null_pct": 0.0,
+     "distinct": 28,
+     "min": 0,
+     "max": 100,
+     "median": 83.3,
+     "range_ok_pct": 100.0,
+     "range_violations": 0
+    }
+   }
+  }
+ },
+ "findings": [
+  {
+   "id": "negative_feed_age",
+   "dimension": "validity",
+   "field": "runs.lag_s",
+   "severity": "low",
+   "title": "Feed age is sometimes negative",
+   "evidence": "80 of 4311 runs in 3 days (1.86%), as low as -12 s",
+   "explanation": "lag_s is our clock minus the feed's timestamp. A negative value means the feed's clock runs slightly ahead of Cloudflare's. Freshness is still fine, but a rule that assumes age is never negative would misfire.",
+   "action": "Clamp at 0 for display, keep the raw value, and record the clock difference as its own metric."
+  },
+  {
+   "id": "zero_vs_null",
+   "dimension": "validity",
+   "field": "delays.on_time_pct",
+   "severity": "medium",
+   "title": "0% on time when no buses were measured",
+   "evidence": "3 of 7852 delay snapshots in 14 days had 0 matched buses; 3 of them store on_time_pct = 0 instead of empty",
+   "explanation": "With no buses measured, the honest answer is 'unknown', not 0%. A chart or an average over these rows reads them as the worst possible punctuality.",
+   "action": "Store NULL when trips = 0, and make the registry say the field is empty when nothing was measured."
+  },
+  {
+   "id": "mixed_scope",
+   "dimension": "consistency",
+   "field": "delays.cancelled",
+   "severity": "medium",
+   "title": "One table, two scopes",
+   "evidence": "cancelled counts trips nationwide (median 21 per snapshot) while trips, median_s and on_time_pct describe Dublin buses on the road (median 542); a naive cancelled / trips would claim 3.9% of Dublin buses are cancelled",
+   "explanation": "Nothing in the column name says so. Anyone computing a cancellation rate as cancelled / trips would get a number that means nothing.",
+   "action": "Recorded as scope = national in the registry and the vocabulary; next, rename it cancelled_national or move it to its own table."
+  },
+  {
+   "id": "series_completeness",
+   "dimension": "completeness",
+   "field": "fleet.ts",
+   "severity": "low",
+   "title": "How complete the fleet history is",
+   "evidence": "7860 snapshots over 10.9 days against about 7878 expected every 2 minutes (99.77%); 2 gaps longer than 5 minutes, the longest 8 min",
+   "explanation": "Each gap is a run that was throttled, failed, or saw a feed that hadn't moved. Averages over a period should say how much of it they cover.",
+   "action": "Report coverage next to any period average; alert when a gap passes 10 minutes."
+  },
+  {
+   "id": "join_coverage",
+   "dimension": "completeness",
+   "field": "/v1/vehicles.delay_s",
+   "severity": "low",
+   "title": "Some buses on the map have no delay",
+   "evidence": "58 of 758 buses (7.65%) have no delay right now; positions and delays are 62 s apart",
+   "explanation": "Positions and delays come from two feeds read on alternate minutes and joined on trip id. A bus that started its trip after the last delay read has no delay yet.",
+   "action": "Shown as 'no delay data', never as on time; the registry notes the two-minute skew on the field."
+  },
+  {
+   "id": "route_names",
+   "dimension": "validity",
+   "field": "route_delays.route",
+   "severity": "ok",
+   "title": "Route names after normalisation",
+   "evidence": "188 distinct routes in 3 days; 0 outside the expected shape",
+   "explanation": "Upstream route ids come as agency_route_variant, but route 13 arrived with spaces ('1 13 c a#1'). The parser normalises both shapes and counts odd ones on every run.",
+   "action": "Keep the route_id_format check; widen the pattern only with a reason recorded in the registry."
+  },
+  {
+   "id": "night_false_alarms",
+   "dimension": "accuracy",
+   "field": "runs.status",
+   "severity": "high",
+   "title": "Night-time false alarms",
+   "evidence": "1026 of 4323 runs in 3 days ended 'warn'; 1002 of them (97.66%) only because the row count was under a fixed minimum (200 vehicles, 500 trip updates), all between midnight and 7 a.m. Night service drops to 19 vehicles nationwide",
+   "explanation": "A check that fires every night trains people to ignore it, and a real outage at 3 a.m. would look exactly like normal. The threshold described the daytime, not the data.",
+   "action": "Expected volume is now metadata: a lower bound for each Dublin hour, learned from history (expected_volume.json), instead of one constant."
+  },
+  {
+   "id": "run_outcomes",
+   "dimension": "timeliness",
+   "field": "runs.status",
+   "severity": "low",
+   "title": "Run outcomes",
+   "evidence": "3 days: ok 3288, warn 1026, fail 9; failed checks in the last 200 runs: none",
+   "explanation": "'throttled' is a planned outcome of the source's rate limit, not a failure, so it has its own value in the RunStatus vocabulary. The health snapshot's success_pct_24h still counts throttled runs against success, which the registry now says.",
+   "action": "Failed runs were all upstream: HTTP 520/525 from the feed's edge and dropped connections. Next: report success with throttled runs excluded, and throttling on its own."
+  }
+ ],
+ "shacl": {
+  "conforms": false,
+  "focus_nodes": 1078,
+  "triples": 5715,
+  "violations": 4,
+  "by_field": [
+   {
+    "field": "run.lag_s",
+    "count": 4,
+    "focus": "run/15599",
+    "value": "-1",
+    "message": "Feed age is negative: the feed's timestamp is ahead of the pipeline's clock"
+   }
+  ]
+ },
+ "source": {
+  "read_at": "2026-12-14T13:58:02+00:00",
+  "trip_updates": {
+   "entities": 3247,
+   "schedule_relationship": {
+    "SCHEDULED": 3125,
+    "ADDED": 79,
+    "CANCELED": 43
+   },
+   "without_trip_id": {
+    "ADDED": 79
+   },
+   "header_version": "2.0"
+  },
+  "vehicles": {
+   "entities": 1211,
+   "route_id_shapes": {
+    "9_9_a_a": 507,
+    "9_a9_a": 236,
+    "9_9a_a_a": 135,
+    "9_9_a": 128,
+    "(no route_id)": 66,
+    "9_a9": 53,
+    "9_a9_a_a": 34,
+    "9_9a_a": 19
+   },
+   "unusual_route_ids": {}
+  }
+ }
+}
