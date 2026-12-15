@@ -3,10 +3,10 @@ import { ArrowRight, ArrowUpRight, Download, Mail } from 'lucide-react'
 import { siteConfig } from '@/lib/site'
 import { EXPERIENCE, ROLES_WANTED, SKILL_GROUPS, type RoleKey } from '@/lib/profile'
 
-const EVIDENCE: Record<RoleKey, { title: string; text: string; href: string; external?: boolean }[]> = {
+const EVIDENCE: Record<RoleKey, { title: string; text: string; href?: string; external?: boolean; note?: string }[]> = {
   data: [
     { title: 'A metadata catalog for live data', text: 'Every field’s meaning, valid values and lineage in one place, checked against the real data. It found six problems, including alerts that fired every night for nothing.', href: '/projects/case-studies/transit-metadata' },
-    { title: 'Warehouse migration at Citi', text: 'Leading the move of a bank’s old data warehouse to the cloud (AWS and Snowflake): moving the data, modelling it, and keeping it correct.', href: '/about' },
+    { title: 'Warehouse migration at Citi', text: 'Leading the move of a bank’s old data warehouse to the cloud (AWS and Snowflake): moving the data, modelling it, and keeping it correct.', note: 'My day job, so there is no public write-up. I’m happy to talk it through.' },
     { title: 'Live Dublin bus data on this site', text: 'A system I built that collects every Dublin bus’s position and delay each minute, checks the data and stores it, by itself.', href: '/projects/case-studies/live-transit-pipeline' },
     { title: 'Its control room', text: 'Every run of that system, whether its checks passed, and a map you can filter by bus route.', href: '/playground?open=ops' },
     { title: 'Quarry', text: 'An iPhone app I built for practising data interview questions (SQL and Python).', href: 'https://apps.apple.com/us/app/quarry-sql-data-interview/id6785931623', external: true },
@@ -92,13 +92,16 @@ export default async function HirePage({ searchParams }: { searchParams: Promise
                 <div>
                   <h3 className="font-medium group-hover:text-signal">{e.title}</h3>
                   <p className="mt-1 text-muted-foreground">{e.text}</p>
+                  {e.note && <p className="mt-2 font-mono text-[11px] text-muted-foreground">{e.note}</p>}
                 </div>
-                {e.external ? <ArrowUpRight className="h-4 w-4 flex-none text-muted-foreground" /> : <ArrowRight className="h-4 w-4 flex-none text-muted-foreground" />}
+                {!e.href ? null : e.external ? <ArrowUpRight className="h-4 w-4 flex-none text-muted-foreground" /> : <ArrowRight className="h-4 w-4 flex-none text-muted-foreground" />}
               </>
             )
             return (
               <li key={e.title}>
-                {e.external ? (
+                {!e.href ? (
+                  <div className="flex items-start justify-between gap-6 py-5">{inner}</div>
+                ) : e.external ? (
                   <a href={e.href} target="_blank" rel="noopener noreferrer" className="group flex items-start justify-between gap-6 py-5">{inner}</a>
                 ) : (
                   <Link href={e.href} className="group flex items-start justify-between gap-6 py-5">{inner}</Link>

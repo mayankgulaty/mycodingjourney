@@ -191,7 +191,7 @@ export function exec(raw: string, cwd: string[], os: OsApi, history: string[]): 
           lines: [
             { text: `Role: Senior ${role === 'data' ? 'Data' : 'Software'} Engineer`, cls: 'ok' },
             { text: 'Now:  AVP, Data Engineer at Citi, Dublin (at Citi since 2017)' },
-            { text: role === 'data' ? 'Best evidence: the live pipeline (open ops) and the warehouse migration at Citi' : 'Best evidence: Faders on five Apple platforms (open faders) and this site' },
+            { text: role === 'data' ? 'Best evidence: the live pipeline (open ops) and the warehouse migration at Citi' : 'Best evidence: Faders on seven Apple platforms (open faders) and this site' },
             { text: `→ /hire?role=${role}  (one page, CV included)`, href: `/hire?role=${role}` },
             { text: `→ ${siteConfig.author.email}`, href: `mailto:${siteConfig.author.email}` },
           ],
