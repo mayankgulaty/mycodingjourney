@@ -273,7 +273,7 @@ export default async function HomePage() {
             </div>
           </article>
         </Reveal>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className={`mt-4 grid gap-4 ${otherApps.length > 1 ? 'md:grid-cols-2' : ''}`}>
           {otherApps.map((app, i) => (
             <Reveal key={app.id} delay={i * 120}>
               <article className="lift flex h-full flex-col rounded-xl border border-border p-6">

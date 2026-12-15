@@ -97,18 +97,6 @@ export const SHIPPED: ShippedApp[] = [
     stack: ['Swift', 'Pyodide'],
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/quarry-sql-data-interview/id6785931623' }],
   },
-  {
-    id: 'voicestudio',
-    name: 'VoiceStudio',
-    kind: 'Open source · Mac',
-    tagline: 'Voice cloning, dubbing and dictation that run entirely on your own machine.',
-    points: ['An open-source, fully local alternative to cloud voice tools, with an OpenAI-style local API.'],
-    stack: ['Open source', 'Local AI', 'Python'],
-    links: [
-      { label: 'voicestudio.sh', href: 'https://voicestudio.sh' },
-      { label: 'GitHub', href: 'https://github.com/mayankgulaty/voicestudio' },
-    ],
-  },
 ]
 
 export const SKILL_GROUPS: { label: string; items: string[] }[] = [

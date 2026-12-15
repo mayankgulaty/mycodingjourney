@@ -15,7 +15,6 @@ const EVIDENCE: Record<RoleKey, { title: string; text: string; href: string; ext
     { title: 'Faders', text: 'A live radio app on iPhone, iPad, Apple Watch, CarPlay and Apple TV. Designed, built and shipped solo.', href: 'https://apps.apple.com/app/id6825091695', external: true },
     { title: 'This site', text: 'Designed and built by me: the pages, the blog and its editor, and the interactive playground.', href: '/projects/case-studies/portfolio-website' },
     { title: 'Live Dublin bus data on this site', text: 'A small back-end service that runs every minute and feeds the live map on my homepage.', href: '/projects/case-studies/live-transit-pipeline' },
-    { title: 'VoiceStudio', text: 'A free, open-source Mac app for voice cloning, dubbing and dictation that runs offline.', href: 'https://github.com/mayankgulaty/voicestudio', external: true },
   ],
 }
 
