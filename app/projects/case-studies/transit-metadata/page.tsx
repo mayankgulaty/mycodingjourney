@@ -22,7 +22,7 @@ const STORIES: { tag: string; title: string; body: React.ReactNode; fix: React.R
     tag: 'accuracy · fixed',
     title: 'A quarter of my alerts meant nothing',
     body: <>{byId.night_false_alarms?.evidence}. A check that fires every night teaches you to ignore it, and a real outage at 3 a.m. would look exactly like a normal night.</>,
-    fix: <>Expected volume is now metadata, not a constant: a lower bound for each hour of the Dublin day, learned from 14 days of history (half the 5th percentile seen in that hour). Replayed over the same three days it raises 0 false alarms instead of 1,002, and by day it is stricter than before (434 buses at noon instead of 200), so a partial outage is caught sooner.</>,
+    fix: <>Expected volume is now metadata, not a constant: a lower bound for each hour of the Dublin day, learned from 14 days of history (half the 5th percentile seen in that hour). Replayed over the same three days it raises 0 false alarms instead of 1,002, and by day it is stricter than before (434 buses at noon instead of 200), so a partial outage is caught sooner. It went live on 14 December: between midnight and 7 a.m. that night there were 12 warnings instead of the previous night’s 327, and none of the 12 was a row-count alarm.</>,
   },
   {
     tag: 'consistency · documented',
@@ -135,16 +135,30 @@ export default function TransitMetadataCaseStudy() {
       <p className="eyebrow mt-10">Case study · metadata and data quality</p>
       <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-6xl">Describing data so people can trust it</h1>
       <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-        A number is only as trustworthy as what we know about it: what it means, where it comes from, which values it may take, and who depends on it. I built a metadata catalog for my{' '}
-        <Link href="/projects/case-studies/live-transit-pipeline" className="link-underline text-foreground">live Dublin bus pipeline</Link>, then pointed it at the real data. It found six problems worth fixing, including one that made a quarter of my alerts meaningless.
+        A number is only useful if people know what it means and can trust it. I wrote down what every piece of data in my{' '}
+        <Link href="/projects/case-studies/live-transit-pipeline" className="link-underline text-foreground">live Dublin bus pipeline</Link> means, then had programs check the real data against it.
       </p>
+
+      <dl className="mt-10 divide-y divide-border rounded-xl border border-border bg-card">
+        {[
+          ['The problem', 'The pipeline checked its data every minute, but nobody had written down what each field means. Every check relied on guesses, and a quarter of its alerts were false alarms.'],
+          ['What I built', 'A catalog that describes all 49 fields: what each one means, which values are allowed, where it comes from and what uses it. Automatic checks compare the live data with it.'],
+          ['What it found', 'Six real problems: false alarms at night, a column that silently mixed Dublin and national figures, “0%” stored where the true answer was “unknown”, and more.'],
+          ['The result', 'Each problem fixed or documented. After the fix went live, warnings between midnight and 7 a.m. fell from 327 to 12 the next night.'],
+        ].map(([k, v]) => (
+          <div key={k} className="grid gap-1 p-5 md:grid-cols-[10rem_1fr] md:gap-6">
+            <dt className="eyebrow pt-1">{k}</dt>
+            <dd className="leading-relaxed">{v}</dd>
+          </div>
+        ))}
+      </dl>
 
       <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
         {[
-          ['Fields documented', `${fieldCount}`, 'every field the pipeline stores or serves'],
-          ['Rows profiled', fmt(rowsProfiled), 'live API and 14 days of history'],
-          ['False alarms', '1,002 → 0', 'same 3 days, replayed'],
-          ['API fields documented', '45% → 100%', 'measured by the drift check'],
+          ['Fields described', `${fieldCount}`, 'every field the pipeline stores or serves'],
+          ['Problems found', `${STORIES.length}`, `from checking ${fmt(rowsProfiled)} real rows`],
+          ['Night-time warnings', '327 → 12', 'the night before and after the fix, live'],
+          ['API fields documented', '45% → 100%', 'measured by an automatic check'],
         ].map(([k, v, n]) => (
           <div key={k} className="bg-card p-5">
             <dt className="eyebrow">{k}</dt>
@@ -154,15 +168,9 @@ export default function TransitMetadataCaseStudy() {
         ))}
       </dl>
 
-      <section className="mt-16 space-y-5 text-lg leading-relaxed">
-        <h2 className="text-2xl font-semibold tracking-tight">In plain words</h2>
-        <p className="text-muted-foreground">
-          The pipeline already checked its data every minute. What it lacked was a shared, written answer to “what does this column actually mean?”. Without that, every check encodes someone’s assumption, and assumptions drift. So I wrote the answers down in one place, in a form both people and programs can read, and made the programs use it: to profile the data, to validate it, to spot where the documentation and reality disagree, and to say what would break if a field changed.
-        </p>
-      </section>
-
       <section className="mt-14">
-        <h2 className="text-2xl font-semibold tracking-tight">How it fits together</h2>
+        <p className="eyebrow">The technical detail, for engineers</p>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight">How it fits together</h2>
         <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-background p-4">
           <Pipeline />
         </div>

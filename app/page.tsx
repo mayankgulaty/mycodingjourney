@@ -51,6 +51,7 @@ const DO = [
     examples: [
       'Moving a bank’s data warehouse to the cloud (AWS and Snowflake)',
       'Automatic checks that catch bad data before it reaches a report',
+      'Writing down what data means, which values are allowed and where it comes from, so people can trust it',
       'Data pipelines in Python, SQL, Spark and Airflow',
     ],
     href: '/hire?role=data',
@@ -157,6 +158,26 @@ export default async function HomePage() {
             </ul>
           ))}
         </div>
+      </Reveal>
+
+      {/* Latest project: one result, in plain words */}
+      <Reveal as="section" className="pt-16">
+        <Link href="/projects/case-studies/transit-metadata" className="lift group grid gap-8 rounded-xl border border-border bg-card p-7 md:grid-cols-[1fr_auto] md:items-center md:p-9">
+          <div>
+            <p className="eyebrow">Latest project · data quality and metadata</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Describing data so people can trust it</h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+              I wrote down what every piece of data in my live bus pipeline means, then had programs check the real data against it. It found six real problems. One fix cut night-time warnings from 327 to 12.
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
+              Read the case study <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+          <div className="md:border-l md:border-border md:pl-10">
+            <p className="font-mono text-4xl tracking-tight md:text-5xl">327 <span className="text-muted-foreground">→</span> <span className="text-signal">12</span></p>
+            <p className="mt-2 max-w-[16rem] text-sm text-muted-foreground">warnings between midnight and 7 a.m., the night before and after the fix</p>
+          </div>
+        </Link>
       </Reveal>
 
       {/* Live map */}
